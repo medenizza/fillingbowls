@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+@font-face{font-family:Graphik;src:url("./fonts/Graphik-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:url("./fonts/Graphik-Regular-Web.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:url("./fonts/Graphik-Medium-Web.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0C100F;font-family:Graphik,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty;overflow-x:hidden}
+img{max-width:100%}
+a{color:#F2A93B;text-decoration:none}
+a:hover{color:#F7C476}
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<div style="background:#0C100F;color:#F4F2ED;width:100%;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px clamp(16px,4vw,40px);background:rgba(12,16,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(244,242,237,.12)">
+    <div style="display:flex;align-items:center;padding:6px 12px;border-radius:8px;background:#F4F2ED"><img src="./assets/filling-bowls-logo.webp" alt="Filling Bowls Around the World" style="height:clamp(28px,6vw,36px);width:auto;display:block" /></div>
+    <nav style="display:flex;align-items:center;flex-wrap:wrap;gap:clamp(12px,2.2vw,28px);font-size:clamp(13px,1.5vw,15px);color:#C9CFCC">
+      <a href="#story" style="color:#C9CFCC">Our Story</a>
+      <a href="#centers" style="color:#C9CFCC">Where We Work</a>
+      <a href="#stories" style="color:#C9CFCC">Children</a>
+      <a href="#give" style="color:#C9CFCC">Give</a>
+      <a href="#donate" style="padding:10px 20px;border-radius:999px;background:#F2A93B;color:#14100A;font-weight:500">Donate</a>
+    </nav>
+  </header>
+
+  <section style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,4vw,40px);align-items:end;padding:clamp(40px,7vw,88px) clamp(16px,4vw,40px) clamp(40px,6vw,64px);overflow:hidden">
+    <div style="position:absolute;inset:0;z-index:0">
+      <image-slot id="fb1-hero" shape="rect" src="https://images.squarespace-cdn.com/content/v1/680a78e8e7d6d021f0dd9f18/22b5fa1a-6764-4e62-beba-19274a73ca25/IMG_3761.jpeg" placeholder="Hero photo"></image-slot>
+    </div>
+    <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,16,15,.9) 0%,rgba(12,16,15,.88) 100%)"></div>
+
+    <div style="position:relative;z-index:2;max-width:660px">
+      <div style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(242,169,59,.14);border:1px solid rgba(242,169,59,.4);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#F2A93B;font-weight:500">1,455 children served daily</div>
+      <h1 style="margin:20px 0 0;font-size:clamp(38px,7.5vw,76px);line-height:.98;letter-spacing:-.04em;font-weight:500">Sharing God&rsquo;s Love</h1>
+      <p style="margin:8px 0 0;font-size:clamp(22px,4vw,36px);line-height:1.08;letter-spacing:-.03em;font-weight:300;color:#F2A93B">&hellip;one bowl at a time</p>
+      <p style="margin:24px 0 0;max-width:560px;font-size:clamp(17px,2.2vw,22px);line-height:1.4;font-weight:300;color:#DCE1DE">Our MISSION is helping children SURVIVE so families can THRIVE</p>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,40px);margin-top:clamp(28px,4vw,40px);padding-top:clamp(24px,3vw,32px);border-top:1px solid rgba(244,242,237,.16)">
+        <div><div style="font-size:clamp(28px,4.5vw,36px);font-weight:500;letter-spacing:-.035em">13</div><div style="margin-top:4px;font-size:14px;color:#8A938F">Feeding Centers</div></div>
+        <div><div style="font-size:clamp(28px,4.5vw,36px);font-weight:500;letter-spacing:-.035em">427,515</div><div style="margin-top:4px;font-size:14px;color:#8A938F">Total Meals Served</div></div>
+        <div><div style="font-size:clamp(28px,4.5vw,36px);font-weight:500;letter-spacing:-.035em">1,455</div><div style="margin-top:4px;font-size:14px;color:#8A938F">Children Served Daily</div></div>
+      </div>
+    </div>
+
+    <div id="donate" style="position:relative;z-index:2;justify-self:stretch;max-width:520px;width:100%;background:#F4F2ED;color:#14100A;border-radius:8px;padding:clamp(20px,4vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.5)">
+      <h2 style="margin:0;font-size:clamp(22px,3.2vw,26px);line-height:1.1;letter-spacing:-.03em;font-weight:500">Donate to Help Children in Crisis</h2>
+      <p style="margin:12px 0 0;font-size:15px;line-height:1.45;color:#4A4842">Only $8 can feed a child for a month.</p>
+      <div style="display:flex;gap:8px;margin-top:20px;padding:4px;border-radius:999px;background:#E4E0D6">
+        <button type="button" onClick="{{ setMonthly }}" style="flex:1;min-height:44px;padding:10px;border:none;border-radius:999px;background:{{ monthlyBg }};color:{{ monthlyFg }};font-family:inherit;font-size:14px;font-weight:500;cursor:pointer">Monthly</button>
+        <button type="button" onClick="{{ setOnce }}" style="flex:1;min-height:44px;padding:10px;border:none;border-radius:999px;background:{{ onceBg }};color:{{ onceFg }};font-family:inherit;font-size:14px;font-weight:500;cursor:pointer">One-Time</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:12px">
+        <button type="button" onClick="{{ pick100 }}" style="min-height:60px;padding:14px 10px;border:1.5px solid {{ b100 }};border-radius:8px;background:{{ bg100 }};color:{{ fg100 }};font-family:inherit;cursor:pointer;text-align:left">
+          <span style="display:block;font-size:20px;font-weight:500;letter-spacing:-.02em">$100</span>
+          <span style="display:block;margin-top:2px;font-size:12px;opacity:.72">12 children</span>
+        </button>
+        <button type="button" onClick="{{ pick250 }}" style="min-height:60px;padding:14px 10px;border:1.5px solid {{ b250 }};border-radius:8px;background:{{ bg250 }};color:{{ fg250 }};font-family:inherit;cursor:pointer;text-align:left">
+          <span style="display:block;font-size:20px;font-weight:500;letter-spacing:-.02em">$250</span>
+          <span style="display:block;margin-top:2px;font-size:12px;opacity:.72">31 children</span>
+        </button>
+        <button type="button" onClick="{{ pick500 }}" style="min-height:60px;padding:14px 10px;border:1.5px solid {{ b500 }};border-radius:8px;background:{{ bg500 }};color:{{ fg500 }};font-family:inherit;cursor:pointer;text-align:left">
+          <span style="display:block;font-size:20px;font-weight:500;letter-spacing:-.02em">$500</span>
+          <span style="display:block;margin-top:2px;font-size:12px;opacity:.72">62 children</span>
+        </button>
+      </div>
+      <div style="margin-top:20px;padding-top:20px;border-top:1px solid #DDD8CC">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+          <span style="font-size:14px;color:#4A4842">Choose your own amount</span>
+          <span style="font-size:26px;font-weight:500;letter-spacing:-.03em">${{ amount }}</span>
+        </div>
+        <input type="range" min="8" max="800" step="1" value="{{ amount }}" onChange="{{ onAmount }}" onInput="{{ onAmount }}" style="width:100%;margin-top:12px;height:24px;cursor:pointer;accent-color:#166A45" />
+        <div style="margin-top:8px;font-size:16px;font-weight:500">Nourishes {{ children }} {{ childrenLabel }} a month</div>
+      </div>
+      <a href="#give" style="display:block;margin-top:16px;padding:17px;border-radius:999px;background:#F2A93B;color:#14100A;text-align:center;font-size:17px;font-weight:500">{{ ctaLabel }}</a>
+      <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#6B6862">100% of your donation directly funds the feeding centers.</p>
+    </div>
+  </section>
+
+  <section id="centers" style="padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);background:#111614">
+    <div style="max-width:1240px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,64px);align-items:end">
+        <div>
+          <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F2A93B;font-weight:500">Where We Work</div>
+          <h2 style="margin:14px 0 0;font-size:clamp(30px,5vw,50px);line-height:1.06;letter-spacing:-.04em;font-weight:500">Where Are We Making a Difference?</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,40px);align-items:end">
+          <div><div style="font-size:clamp(30px,5vw,40px);font-weight:500;letter-spacing:-.035em;color:#F2A93B">32,010</div><div style="margin-top:4px;font-size:14px;color:#8A938F">Total meals / month</div></div>
+          <div style="max-width:240px;font-size:16px;line-height:1.4;color:#C9CFCC;padding-bottom:4px">&hellip;and growing because of your support!</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:clamp(32px,5vw,56px)">
+        <sc-for list="{{ centers }}" as="c" hint-placeholder-count="6">
+          <div style="border-radius:8px;background:#1A211E;padding:clamp(18px,3vw,28px)">
+            <div style="font-size:12px;letter-spacing:.08em;color:#8A938F;font-weight:500">{{ c.name }}</div>
+            <div style="margin-top:10px;font-size:clamp(26px,4vw,34px);font-weight:500;letter-spacing:-.035em">{{ c.children }}</div>
+            <div style="margin-top:2px;font-size:14px;color:#9AA29E">Children</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:12px;border-radius:8px;background:#F2A93B;color:#14100A;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between">
+        <div>
+          <div style="font-size:12px;letter-spacing:.08em;font-weight:500;opacity:.7">DANTIANDOU REGION</div>
+          <div style="margin-top:10px;font-size:clamp(28px,4.5vw,34px);font-weight:500;letter-spacing:-.035em">750 Children</div>
+        </div>
+        <div style="max-width:420px;font-size:14px;line-height:1.45;opacity:.82">(NOTE: Dantiandou includes 13 villages and 7 feeding centers)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" style="padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);background:#0C100F">
+    <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+      <div>
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F2A93B;font-weight:500">Our Story</div>
+        <h2 style="margin:14px 0 0;font-size:clamp(30px,5vw,50px);line-height:1.06;letter-spacing:-.04em;font-weight:500">Niger, January 2025</h2>
+        <div style="margin-top:clamp(24px,4vw,40px);border-radius:8px;overflow:hidden;height:clamp(240px,45vw,420px)">
+          <img src="https://images.squarespace-cdn.com/content/v1/680a78e8e7d6d021f0dd9f18/7e807340-f313-4251-8940-179c789a3bbc/IMG_3709.jpeg" alt="Filling Bowls in Niger" style="width:100%;height:100%;object-fit:cover;object-position:center -77px;display:block" />
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <p style="margin:0;font-size:clamp(16px,2vw,19px);line-height:1.6;font-weight:300;color:#DCE1DE">After years of prayer, discernment, and serving alongside various organizations, our trip to Niger in January 2025 became a defining moment. What we experienced there ignited a fire in our hearts, a deep and undeniable calling to help feed children in desperate need around the world.</p>
+        <p style="margin:0;font-size:clamp(16px,2vw,19px);line-height:1.6;font-weight:300;color:#DCE1DE">We visited multiple feeding centers serving orphaned children, street beggars, and others with no access to daily food. In each center, we witnessed unimaginable hardship and yet, we also saw remarkable strength and hope shining through.</p>
+        <p style="margin:0;font-size:clamp(16px,2vw,19px);line-height:1.6;font-weight:300;color:#DCE1DE">When we returned home, the next steps became unmistakably clear. Filling Bowls Around the World was no longer just a passion, it was our life&rsquo;s mission. Since then, God has continued to guide and affirm this calling through stories, signs, and moments of deep clarity.</p>
+        <p style="margin:0;font-size:clamp(16px,2vw,19px);line-height:1.6;font-weight:300;color:#DCE1DE">We look forward to the day we can sit down with you and share more of these stories, but there are two stories that ignited our passion and our divine call to action. Our stories are about a feeding center and a bowl!</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;overflow:hidden;clip-path:inset(0);padding:clamp(48px,8vw,88px) clamp(16px,4vw,40px);background:#111614">
+    <video autoplay muted loop playsinline preload="metadata" style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:0">
+      <source src="./assets/quote-video.mp4" type="video/mp4" />
+    </video>
+    <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(17,22,20,.75)"></div>
+    <p style="position:relative;z-index:2;margin:0 auto;max-width:1000px;text-align:center;font-size:clamp(22px,3.6vw,38px);line-height:1.25;letter-spacing:-.03em;font-weight:300">&ldquo;A meal not only nourishes the body, it allows the soul and mind to thrive.&rdquo;</p>
+  </section>
+
+  <section id="stories" style="padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);background:#0C100F">
+    <div style="max-width:1240px;margin:0 auto">
+      <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px">
+        <div style="max-width:620px">
+          <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F2A93B;font-weight:500">The Children</div>
+          <h2 style="margin:14px 0 0;font-size:clamp(30px,5vw,50px);line-height:1.06;letter-spacing:-.04em;font-weight:500">Who You Are Feeding</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" onClick="{{ prev }}" style="width:48px;height:48px;border-radius:999px;border:1.5px solid rgba(244,242,237,.4);background:transparent;color:#F4F2ED;font-family:inherit;font-size:18px;cursor:pointer">&larr;</button>
+          <button type="button" onClick="{{ next }}" style="width:48px;height:48px;border-radius:999px;border:1.5px solid rgba(244,242,237,.4);background:transparent;color:#F4F2ED;font-family:inherit;font-size:18px;cursor:pointer">&rarr;</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:clamp(28px,4vw,48px)">
+        <sc-for list="{{ visibleStories }}" as="s" hint-placeholder-count="3">
+          <div style="border-radius:8px;background:#1A211E;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px">
+            {{ s.avatar }}
+            <p style="margin:0;font-size:clamp(15px,1.8vw,18px);line-height:1.5;font-weight:300;color:#E4E8E6">{{ s.quote }}</p>
+            <div style="margin-top:auto">
+              <div style="font-size:16px;font-weight:500">{{ s.name }}</div>
+              <a href="{{ s.href }}" style="display:inline-block;margin-top:6px;font-size:15px;font-weight:500">Read More</a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:20px;font-size:14px;color:#8A938F">{{ counter }}</div>
+    </div>
+  </section>
+
+  <section id="next" style="padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);background:#111614">
+    <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+      <div>
+        <h2 style="margin:0;font-size:clamp(30px,5vw,50px);line-height:1.06;letter-spacing:-.04em;font-weight:500">What&rsquo;s Next?</h2>
+        <p style="margin:16px 0 0;font-size:clamp(17px,2.2vw,20px);line-height:1.35;letter-spacing:-.02em;font-weight:500;color:#F2A93B">Partnering with Effective Ministries with INIST in Dantchandou, WAYYO and MGD</p>
+        <div style="margin-top:clamp(24px,4vw,40px);border-radius:8px;overflow:hidden;height:clamp(220px,40vw,360px)">
+          <image-slot id="fb1-next" shape="rect" src="https://images.squarespace-cdn.com/content/v1/680a78e8e7d6d021f0dd9f18/aea86eeb-35c5-45f6-9551-8522f595f3c7/2A3CB04F-E930-427C-88B6-289448F65A83.jpg" placeholder="What's Next photo"></image-slot>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <p style="margin:0;font-size:clamp(16px,1.9vw,18px);line-height:1.6;font-weight:300;color:#DCE1DE">In partnership with Effective Ministries and INIST, we are dedicated to driving transformation in the Dantchandou region. Effective Ministries is at the forefront of economic development, fostering a sustainable future for local families. This initiative is already yielding positive outcomes by equipping families with the tools, materials, and technical training necessary to produce soap, laundry detergent, and garden products. These goods empower them to generate income by selling to neighboring villages, thereby supporting their families.</p>
+        <p style="margin:0;font-size:clamp(16px,1.9vw,18px);line-height:1.6;font-weight:300;color:#DCE1DE">Simultaneously, Filling Bowls Around the World (FBAW) is steadfastly committed to supporting feeding centers throughout the region, ensuring that every child has consistent access to nutritious meals. We recognize that access to food and economic opportunity are intrinsically linked and essential for long-term transformation.</p>
+        <p style="margin:0;font-size:clamp(16px,1.9vw,18px);line-height:1.6;font-weight:300;color:#DCE1DE">We remain committed to supporting MGD and ensuring that their feeding centers stay operational and capable of serving the children who rely on them. WAYYO continues to flourish, providing meals five times a week to approximately 1,200 children daily.</p>
+        <p style="margin:0;font-size:clamp(16px,1.9vw,18px);line-height:1.6;font-weight:300;color:#DCE1DE">We are incredibly grateful that the infrastructure at all centers is robust, safeguarding against external circumstances. This infrastructure ensures the continued nourishment of these amazing children.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="give" style="padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);background-color:#0C100F;background-image:linear-gradient(rgba(12,16,15,.92),rgba(12,16,15,.92)),url(https://images.squarespace-cdn.com/content/v1/680a78e8e7d6d021f0dd9f18/7509d003-a204-4346-a730-47e88b3bf504/IMG_8667.jpg);background-size:cover;background-position:center;background-repeat:no-repeat;">
+    <div style="max-width:1240px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,48px);align-items:center">
+        <div style="max-width:700px">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F2A93B;font-weight:500">Our 100% Donor Commitment</div>
+        <h2 style="margin:14px 0 0;font-size:clamp(30px,5vw,50px);line-height:1.06;letter-spacing:-.04em;font-weight:500">Consider Being a Monthly HOPE Partner</h2>
+        <p style="margin:20px 0 0;font-size:clamp(17px,2.2vw,20px);line-height:1.5;font-weight:300;color:#C9CFCC">Thanks to generous private donors who help fund our operational expenses, 100% or your donation directly funds the feeding centers.</p>
+        <p style="margin:14px 0 0;font-size:clamp(17px,2.2vw,20px);line-height:1.5;font-weight:300;color:#C9CFCC">A one time gift is helpful and appreciated! Hunger is an ongoing issue, therefore, monthly giving allows us to consistently help these amazing people SURVIVE and THRIVE!</p>
+        <p style="margin:20px 0 0;font-size:clamp(20px,3vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:500">Only $8 can feed a child for a month</p>
+      </div>
+      <img src="https://images.squarespace-cdn.com/content/v1/680a78e8e7d6d021f0dd9f18/ba42c589-df9a-4a4e-af65-b6e518d515bb/IMG_3783-removebg-preview.png" alt="A child served a meal" style="width:100%;max-width:460px;justify-self:center;display:block" />
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:clamp(32px,5vw,56px)">
+        <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+          <div style="border-radius:8px;background:#1A211E;padding:clamp(20px,3vw,32px)">
+            <div style="font-size:clamp(30px,4.5vw,44px);line-height:1;letter-spacing:-.04em;font-weight:500;color:#F2A93B">{{ t.amount }}</div>
+            <div style="margin-top:12px;font-size:clamp(17px,2.2vw,20px);line-height:1.25;letter-spacing:-.02em;font-weight:500">{{ t.detail }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:clamp(32px,5vw,56px);padding:clamp(24px,4vw,48px);border-radius:8px;background:#1A211E;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+        <p style="margin:0;max-width:620px;font-size:clamp(21px,3.2vw,30px);line-height:1.2;letter-spacing:-.03em;font-weight:300">Together, let&rsquo;s continue to bring hope&hellip; one bowl at a time!</p>
+        <a href="#donate" style="padding:18px 40px;border-radius:999px;background:#F2A93B;color:#14100A;font-size:17px;font-weight:500">DONATE</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);background:#111614">
+    <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+      <div>
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F2A93B;font-weight:500">Contact</div>
+        <h2 style="margin:14px 0 0;font-size:clamp(28px,4.5vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:500">Get in Touch</h2>
+        <a href="mailto:info@fillingbowls.org" style="display:inline-block;margin-top:20px;font-size:clamp(19px,2.8vw,26px);font-weight:500;letter-spacing:-.02em;word-break:break-word">info@fillingbowls.org</a>
+        <p style="margin:28px 0 0;max-width:460px;font-size:15px;line-height:1.6;color:#9AA29E">Filling Bowls Around the World, Inc. is a registered 501(c)(3) organization. Donations are tax-deductible to the full extent of the law.</p>
+      </div>
+      <div style="border-radius:8px;background:#1A211E;border:1px solid rgba(244,242,237,.12);padding:clamp(20px,3vw,32px)">
+        <div style="font-size:21px;font-weight:500;letter-spacing:-.02em">Send a Message</div>
+        <div style="display:grid;gap:12px;margin-top:20px">
+          <input type="text" placeholder="Your name" style="width:100%;min-height:48px;padding:14px 16px;border-radius:8px;border:1.5px solid rgba(244,242,237,.22);background:#0C100F;color:#F4F2ED;font-family:inherit;font-size:16px" />
+          <input type="email" placeholder="Email address" style="width:100%;min-height:48px;padding:14px 16px;border-radius:8px;border:1.5px solid rgba(244,242,237,.22);background:#0C100F;color:#F4F2ED;font-family:inherit;font-size:16px" />
+          <textarea rows="4" placeholder="How can we help?" style="width:100%;padding:14px 16px;border-radius:8px;border:1.5px solid rgba(244,242,237,.22);background:#0C100F;color:#F4F2ED;font-family:inherit;font-size:16px;resize:vertical"></textarea>
+          <button type="button" style="min-height:52px;padding:16px;border:none;border-radius:999px;background:#F2A93B;color:#14100A;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:clamp(40px,6vw,64px) clamp(16px,4vw,40px) clamp(96px,14vw,64px);background:#0A0D0C;border-top:1px solid rgba(244,242,237,.1)">
+    <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px">
+      <div>
+        <div style="display:inline-flex;padding:10px 14px;border-radius:8px;background:#F4F2ED"><img src="./assets/filling-bowls-logo.webp" alt="Filling Bowls Around the World" style="height:36px;width:auto;display:block" /></div>
+        <p style="margin:14px 0 0;font-size:15px;color:#8A938F">Sharing God&rsquo;s Love&hellip;one bowl at a time</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,40px);font-size:15px;color:#C9CFCC">
+        <a href="#story" style="color:#C9CFCC">Our Story</a>
+        <a href="#centers" style="color:#C9CFCC">Where We Work</a>
+        <a href="#give" style="color:#C9CFCC">Give</a>
+        <a href="mailto:info@fillingbowls.org" style="color:#C9CFCC">info@fillingbowls.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;display:{{ barDisplay }};align-items:center;gap:12px;padding:10px clamp(16px,4vw,40px);background:#F2A93B;color:#14100A;box-shadow:0 -8px 32px rgba(0,0,0,.35)">
+    <div style="flex:1;min-width:0;font-size:15px;font-weight:500;letter-spacing:-.01em">Only $8 feeds a child for a month</div>
+    <a href="#donate" style="flex:0 0 auto;padding:12px 24px;border-radius:999px;background:#14100A;color:#F4F2ED;font-size:15px;font-weight:500">Donate</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  loadData() {
+    const CDN = "https://images.squarespace-cdn.com/content/v1/680a78e8e7d6d021f0dd9f18/";
+    const CENTERS = [
+      { name: "NIAMEY", children: "109" , note: "" },
+      { name: "KORNAKA", children: "300" , note: "" },
+      { name: "DOSSO", children: "124" , note: "" },
+      { name: "DIFFA", children: "120" , note: "" },
+      { name: "TILLABERIE", children: "97" , note: "" },
+      { name: "MA", children: "15" , note: "" },
+      { name: "DANTIANDOU REGION", children: "750", note: "(NOTE: Dantiandou includes 13 villages and 7 feeding centers)" }
+    ];
+    
+    const TIERS = [
+      { amount: "$100/month", detail: "nourishes 12 children" },
+      { amount: "$250/month", detail: "nourishes 31 children" },
+      { amount: "$500/month", detail: "nourishes 62 children" }
+    ];
+    
+    const STORIES = [
+      {
+        name: "Mariama, Age 10",
+        quote: "\u201CMy name is Mariama Yaye, and I am 10 years old. My father and mother are both alive and Muslim; there are 7 siblings in my family, and I am the 4th. We live in the city of Tillaberie, and my parents are very poor. We barely...\u201D",
+        href: "/mariama-2025",
+        img: CDN + "17f867dc-cec8-432d-90ec-7a45cc789ebc/Mariama+2025.png?format=500w"
+      },
+      {
+        name: "Mohamed, Age 8",
+        quote: "\u201CMy name is Mohamed Boudja, and I am 8 years old. I have been an orphan of both parents for years, and I live with my grandfather, who is 67 years old. My grandfather is very poor; he does not engage in any activities, so he cannot ...\u201D",
+        href: "/mohamed-2025",
+        img: CDN + "7d1108e9-251f-472e-91ae-e92fa9be102c/Mohamed+Boudja+2025.png?format=500w"
+      },
+      {
+        name: "Mrs. Hamsa",
+        quote: "\u201CThis feeding program with the assistance of FBAW, is a blessing for our village. Though this program, many families can guarantee at least a meal a day for their children. In a certain period of the year, the situation...\u201D",
+        href: "/mrs-hamsa-2025",
+        img: CDN + "954d7f8f-6272-42ca-83b7-5e85925dbe58/Mrs+Hamsa+2025.png?format=500w"
+      },
+      {
+        name: "Issoufou - Age 7",
+        quote: "\u201CMy name is Issoufou Alhousseini, and I am 7 years old. My parents and I left our village Sakoira, a few kilometers from Tillab\u00E9ri, to come here to Tillab\u00E9ri due to conflicts with terrorists. We live in a tent made of sacks...\u201D",
+        href: "/issoufou-2025",
+        img: CDN + "9ca56d61-9489-4613-82b7-2147cdf7ee36/Issoufou+2025.png?format=500w"
+      },
+      {
+        name: "Nasser - Age 10",
+        quote: "\u201CMy name is Nasser, I am 10 years old. My father abandoned my mother and me a few years ago. My mother is a housewife; she does not work, which made it very difficult for my mother and me to feed ourselves before. We were forced...\u201D",
+        href: "/nasser-2026",
+        img: CDN + "e3482fbe-e2b4-498c-8d74-337d22083b40/Nassar+2026.png?format=500w"
+      },
+      {
+        name: "Boubacar Ousmane Gala - Age 13",
+        quote: "\u201CMy name is Boubacar Ousmane Gala, and I am 13 years old. I am a talib\u00E9, which means my parents live in a village far from Dosso. My parents sent me here to Dosso to learn the Koran with a marabout. Life...\u201D",
+        href: "/boubacar-ousmane-gala",
+        img: CDN + "727ce00d-b09e-427a-847e-740b88b4f78e/Screenshot+2025-07-24+at+2.40.13%E2%80%AFPM.png?format=500w"
+      },
+      {
+        name: "Yousrah Oumarou - Age 13",
+        quote: "\u201CMy name is Yousrah Oumarou and I am 13 years old. My father has two wives, and we are 10 children on my mother's side. My father is a dauquary, a very poorly paid job. It is not every day that he can get work. So, it is not...\u201D",
+        href: "/yousrah-oumarou",
+        img: CDN + "2a6fe527-29fc-4197-8954-bc2b5ca3d94d/Yousrah%252BOumarou.jpg?format=500w"
+      },
+      {
+        name: "Aboubacar Hamada - Age 10",
+        quote: "\u201CMy name is Aboubacar Hamada, and I am 10 years old. I am in the first grade here in Tillab\u00E9ri and I come from a very poor family. My father has three wives and 10 children. On my mother\u2019s side, I am the first child...\u201D",
+        href: "/aboubacar-hamada",
+        img: CDN + "a97a5856-1f67-47dc-92e5-484ddbdd71c7/Screenshot+2025-07-24+at+2.34.40%E2%80%AFPM.png?format=500w"
+      },
+      {
+        name: "Ali Mhamadou - Age 11",
+        quote: "\u201CMy name is Ali Mhamadou. I come from a village called Todon near Guecheme. My parents sent me here to Dosso to study the Koran. I discovered the feeding center in Dosso a year ago. Before I started coming to this center, ...\u201D",
+        href: "/ali-mhamadou",
+        img: CDN + "7dfd6245-9340-49bd-9846-af437bf85420/Ali+Mhamadou.png?format=500w"
+      },
+      {
+        name: "Gande Aboubacar - Age 10",
+        quote: "\u201CMy name is Gande Aboubacar and I am 10 years old. I come from the village of Argoungou, which is a few kilometers from Dosso. My parents sent me here to Dosso to study the Koran with a marabout, so I am a Talib\u00E9 (a student of the Koran). The life...\u201D",
+        href: "/gande-aboubacar",
+        img: CDN + "f2fef1e4-154a-49c7-b8ce-f7abaac1c2a9/Gande+Aboubacar.jpg?format=500w"
+      },
+      {
+        name: "Abba, Age 12",
+        quote: "\u201CMy name is Abba Harouna. I am 12 years old and I am an orphan. I lost both of my parents two years ago. I currently live with my grandmother, who is elderly, sick, and without any source of income. Before my parents passed away, we lived in ...\u201D",
+        href: "/abba-2026",
+        img: CDN + "ab475f2f-7e2f-4e4d-832b-2a488eae91c0/Abba+Harouna+2026.png?format=500w"
+      }
+    ];
+    return { STORIES, CENTERS, TIERS };
+    return { STORIES, CENTERS, TIERS };
+  }
+  state = { amount: 250, monthly: true, page: 0, stories: [], centers: [], tiers: [], narrow: false, scrolled: false };
+  componentDidMount() {
+    const d = this.loadData();
+    this.setState({ stories: d.STORIES, centers: d.CENTERS.slice(0, 6), tiers: d.TIERS });
+    this._resize = () => {
+      const n = window.innerWidth < 760;
+      if (n !== this.state.narrow) this.setState({ narrow: n, page: 0 });
+    };
+    this._scroll = () => {
+      const s = window.scrollY > 700;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    this._resize();
+    window.addEventListener("resize", this._resize);
+    window.addEventListener("scroll", this._scroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener("resize", this._resize);
+    window.removeEventListener("scroll", this._scroll);
+  }
+  renderVals() {
+    const a = this.state.amount;
+    const kids = Math.max(1, Math.floor(a / 8));
+    const sel = (v) => a === v;
+    const tile = (v) => ({
+      ["b" + v]: sel(v) ? "#166A45" : "#C7C2B4",
+      ["bg" + v]: sel(v) ? "#166A45" : "#FFFFFF",
+      ["fg" + v]: sel(v) ? "#F4F2ED" : "#14100A"
+    });
+    const st = this.state.stories;
+    const per = this.state.narrow ? 1 : 3;
+    const pages = Math.max(1, Math.ceil(st.length / per));
+    const p = this.state.page % pages;
+    return {
+      ...tile(100), ...tile(250), ...tile(500),
+      amount: a,
+      children: kids,
+      childrenLabel: kids === 1 ? "child" : "children",
+      pick100: () => this.setState({ amount: 100 }),
+      pick250: () => this.setState({ amount: 250 }),
+      pick500: () => this.setState({ amount: 500 }),
+      onAmount: (e) => this.setState({ amount: Number(e.target.value) }),
+      setMonthly: () => this.setState({ monthly: true }),
+      setOnce: () => this.setState({ monthly: false }),
+      monthlyBg: this.state.monthly ? "#14100A" : "transparent",
+      monthlyFg: this.state.monthly ? "#F4F2ED" : "#4A4842",
+      onceBg: this.state.monthly ? "transparent" : "#14100A",
+      onceFg: this.state.monthly ? "#4A4842" : "#F4F2ED",
+      ctaLabel: "Give $" + a + (this.state.monthly ? " Monthly" : " Once"),
+      loaded: st.length > 0,
+      centers: this.state.centers,
+      tiers: this.state.tiers,
+      visibleStories: st.slice(p * per, p * per + per).map((s) => Object.assign({}, s, {
+        avatar: React.createElement("img", {
+          src: s.img, alt: s.name,
+          style: { width: 96, height: 96, borderRadius: 999, objectFit: "cover", objectPosition: "center top" }
+        })
+      })),
+      counter: st.length ? (p + 1) + " / " + pages : "",
+      prev: () => this.setState((s) => ({ page: (s.page - 1 + pages) % pages })),
+      next: () => this.setState((s) => ({ page: (s.page + 1) % pages })),
+      barDisplay: this.state.narrow && this.state.scrolled ? "flex" : "none"
+    };
+  }
+}
+</script>
+</body>
+</html>
