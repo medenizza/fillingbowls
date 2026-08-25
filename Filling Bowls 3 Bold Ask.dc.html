@@ -343,7 +343,7 @@ class Component extends DCLogic {
     return { STORIES, CENTERS, TIERS };
   }
   state = { amount: 250, monthly: true, page: 0, stories: [], centers: [], tiers: [], narrow: false, scrolled: false };
-  componentDidMount() {
+componentDidMount() {
     const d = this.loadData();
     this.setState({ stories: d.STORIES, centers: d.CENTERS.slice(0, 6), tiers: d.TIERS });
     this._resize = () => {
@@ -351,12 +351,21 @@ class Component extends DCLogic {
       if (n !== this.state.narrow) this.setState({ narrow: n, page: 0 });
     };
     this._scroll = () => {
-      const s = window.scrollY > 900;
+      const s = window.scrollY > 700;
       if (s !== this.state.scrolled) this.setState({ scrolled: s });
     };
     this._resize();
     window.addEventListener("resize", this._resize);
     window.addEventListener("scroll", this._scroll, { passive: true });
+
+    // Dodatak za sigurno pokretanje videa u DataClass okruženju
+    setTimeout(() => {
+      const video = document.querySelector('video');
+      if (video) {
+        video.muted = true;
+        video.play().catch(e => console.log("Autoplay blokiran od strane pregledača:", e));
+      }
+    }, 100);
   }
   componentWillUnmount() {
     window.removeEventListener("resize", this._resize);
