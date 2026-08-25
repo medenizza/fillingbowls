@@ -416,5 +416,17 @@ class Component extends DCLogic {
   }
 }
 </script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const video = document.querySelector('video');
+      if (video) {
+        video.play().catch(error => {
+          console.log("Autoplay blokiran:", error);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
