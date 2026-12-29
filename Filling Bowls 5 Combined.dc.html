@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filling Bowls Around the World</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+@font-face{font-family:Graphik;src:url("./fonts/Graphik-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:url("./fonts/Graphik-Regular-Web.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:url("./fonts/Graphik-Medium-Web.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{--paper:#FCF9F4;--sand:#F1E6D3;--ochre:#EBC88F;--clay:#B0502A;--clay-deep:#8F3D1D;--ink:#2B1E14;--body:#55463A;--muted:#75655A;--g:12px;--r:clamp(20px,2.4vw,32px);--px:clamp(22px,4.4vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Graphik,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E2954F;outline-offset:3px}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+.fb-h2{font-size:clamp(38px,6.2vw,88px);line-height:.98;letter-spacing:-.05em}
+.fb-page{width:100%;overflow-x:clip;padding:var(--g)}
+.fb-block{border-radius:var(--r);overflow:hidden;margin-bottom:var(--g)}
+.fb-pad{padding:clamp(44px,7.5vw,112px) var(--px)}
+.fb-copy{display:flex;flex-direction:column;gap:16px;color:var(--body);max-width:62ch}
+.fb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 28px;border:0;border-radius:999px;background:var(--clay);color:#fff;font-size:17px;font-weight:500;transition:background .2s}
+.fb-btn:hover{background:var(--clay-deep)}
+.fb-more{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:10px 22px;border:1.5px solid currentColor;border-radius:999px;background:transparent;font-size:16px;font-weight:500;transition:background .2s,color .2s}
+.fb-more:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.fb-head{position:sticky;top:var(--g);z-index:40;height:0}
+.fb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 var(--g);padding:8px 8px 8px 20px;border-radius:999px;background:var(--paper);box-shadow:0 6px 24px rgba(43,30,20,.14);transform:translateY(12px)}
+.fb-logo img{height:42px;width:auto}
+.fb-nav{display:flex;gap:clamp(16px,2.3vw,34px);font-size:16px}
+.fb-nav a{padding:10px 0}
+.fb-nav a:hover{color:var(--clay)}
+.fb-acts{display:flex;gap:6px}
+.fb-bar .fb-btn{min-height:44px;padding:8px 22px;font-size:16px}
+.fb-menu{display:none;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--sand);font-size:16px}
+
+.fb-hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;min-height:clamp(640px,calc(100vh - 24px),940px);padding:112px clamp(20px,2.4vw,34px) clamp(20px,2.4vw,34px);background:#A4713A}
+.fb-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.fb-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,24,14,.82) 0%,rgba(43,24,14,.5) 26%,rgba(43,24,14,0) 52%)}
+.fb-hero-text{position:relative;color:#fff;padding:0 0 10px 6px}
+.fb-hero h1{font-size:clamp(46px,min(6.3vw,11vh),104px);line-height:.96;letter-spacing:-.055em}
+.fb-hero h1 em{display:block;font-style:normal;font-weight:300}
+.fb-mission{margin-top:18px;font-size:clamp(17px,1.5vw,21px);line-height:1.4}
+.fb-match{display:inline-block;margin-bottom:18px;padding:8px 16px;border-radius:999px;background:var(--ochre);color:var(--ink);font-size:15px;line-height:1.35;font-weight:500}
+.fb-hero-give{display:none;margin-top:22px}
+.fb-card{position:relative;flex:0 0 344px;border-radius:24px;background:var(--paper);box-shadow:0 20px 60px rgba(43,24,14,.3)}
+
+.fb-give{padding:22px}
+.fb-give h2{font-size:25px;line-height:1.08;letter-spacing:-.035em}
+.fb-toggle{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:var(--sand)}
+.fb-toggle button{flex:1;min-height:42px;border:0;border-radius:999px;background:transparent;font-size:16px;font-weight:500;color:var(--body)}
+.fb-toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fb-amts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.fb-amts button{min-height:50px;border:0;border-radius:14px;background:var(--sand);font-size:19px;font-weight:500;letter-spacing:-.02em;transition:background .15s}
+.fb-amts button:hover{background:var(--ochre)}
+.fb-amts button[aria-pressed=true]{background:var(--ochre);box-shadow:inset 0 0 0 2px var(--ink)}
+.fb-amt-label{display:block;margin:12px 0 6px;font-size:15px;color:var(--muted)}
+.fb-amt{display:flex;align-items:center;gap:4px;padding:0 16px;border-radius:14px;border:1.5px solid #A89583;background:#fff}
+.fb-amt:focus-within{border-color:var(--clay);box-shadow:0 0 0 3px rgba(226,149,79,.4)}
+.fb-amt i{font-style:normal;font-size:28px;color:var(--muted)}
+.fb-amt input{flex:1;width:100%;height:54px;border:0;background:transparent;font-size:30px;font-weight:500;letter-spacing:-.04em;outline:0}
+.fb-amt small{font-size:15px;color:var(--muted);white-space:nowrap}
+.fb-range{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:6px 0 0;background:transparent;cursor:pointer}
+.fb-range::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--clay) var(--fill),var(--sand) var(--fill))}
+.fb-range::-moz-range-track{height:8px;border-radius:9px;background:var(--sand)}
+.fb-range::-moz-range-progress{height:8px;border-radius:9px;background:var(--clay)}
+.fb-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--clay);border:4px solid #fff;box-shadow:0 2px 8px rgba(43,24,14,.35)}
+.fb-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--clay);border:4px solid #fff;box-shadow:0 2px 8px rgba(43,24,14,.35)}
+.fb-impact{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;line-height:1.25}
+.fb-impact b{font-size:46px;line-height:1;font-weight:500;letter-spacing:-.05em;color:var(--clay);font-variant-numeric:tabular-nums}
+.fb-give .fb-btn{width:100%;margin-top:8px;min-height:56px;font-size:18px}
+.fb-give .fb-btn[aria-disabled=true]{background:#DCCDB6;color:var(--body)}
+.fb-fine{margin-top:12px;font-size:14px;line-height:1.4;color:var(--muted)}
+.fb-dialog{width:min(420px,100vw);max-width:100vw;max-height:96vh;overflow:auto;padding:0;border:0;border-radius:24px;background:var(--paper);color:var(--ink)}
+.fb-dialog::backdrop{background:rgba(43,24,14,.66)}
+.fb-dialog .fb-give h2{padding-right:44px}
+.fb-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--sand);font-size:24px;line-height:1}
+
+.fb-stats{display:grid;grid-template-columns:2.1fr 1.25fr 1fr;gap:var(--g);margin-bottom:var(--g)}
+.fb-stat{position:relative;overflow:hidden;border-radius:var(--r);min-height:clamp(230px,27vw,400px);padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:space-between}
+.fb-stat-label{position:relative;font-size:clamp(17px,1.6vw,22px);line-height:1.2;font-weight:500}
+.fb-n{position:relative;font-size:clamp(60px,8.4vw,136px);line-height:.82;letter-spacing:-.07em;font-weight:500;font-variant-numeric:tabular-nums}
+.fb-stat-a{background:var(--clay);color:#fff}
+.fb-stat-a .fb-n{font-size:clamp(68px,11.6vw,190px)}
+.fb-stat-b{background:var(--ochre)}
+.fb-stat-c{background:var(--sand)}
+.fb-bowls{position:absolute;inset:0;width:100%;height:100%}
+
+.fb-quote{position:relative;clip-path:inset(0 round var(--r));display:grid;place-items:center;min-height:min(92vh,860px);padding:80px var(--px);margin-bottom:var(--g);background:#6B4526}
+.fb-quote img{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;object-fit:cover;object-position:center 60%}
+.fb-quote-shade{position:absolute;inset:0;background:rgba(74,40,20,.6)}
+.fb-quote p{position:relative;max-width:15em;text-align:center;color:#fff;font-size:clamp(36px,6.6vw,100px);line-height:1;letter-spacing:-.05em;font-weight:500;text-wrap:balance}
+
+.fb-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,100px);align-items:end}
+.fb-tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fb-tale-pic{position:relative;min-height:clamp(340px,50vw,760px)}
+.fb-tale-pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fb-tale-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(32px,5vw,76px)}
+.fb-tale h3{font-size:clamp(18px,1.7vw,23px);line-height:1.2}
+.fb-pull{margin:18px 0 26px;font-size:clamp(32px,4.3vw,64px);line-height:1;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+.fb-tale-b{background:var(--ochre)}
+.fb-tale-b .fb-copy{color:#46331F}
+.fb-tale-a{background:var(--sand)}
+.fb-tale-b .fb-tale-pic:after{content:"";position:absolute;inset:0;background:rgba(235,200,143,.45)}
+.fb-tale-b .fb-bowl{z-index:1;inset:auto 4% 4% auto;width:auto;height:50%;object-fit:contain;filter:drop-shadow(0 24px 26px rgba(43,24,14,.45))}
+
+.fb-where{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,3vw,48px) clamp(28px,4vw,64px);background:var(--ochre)}
+.fb-where{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.fb-where-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
+.fb-where .fb-h2{font-size:clamp(36px,3.9vw,66px)}
+.fb-month{font-size:17px;line-height:1.4}
+.fb-month b{display:block;margin-bottom:6px;font-size:clamp(46px,5vw,76px);line-height:.9;letter-spacing:-.06em;font-weight:500;color:var(--clay-deep)}
+.fb-places{display:flex;flex-wrap:wrap;gap:6px}
+.fb-places button{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:rgba(255,250,240,.6);font-size:16px;transition:background .15s}
+.fb-places button:hover{background:#FFFAF0}
+.fb-places button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fb-place{margin-top:16px;padding:18px;border-radius:22px;background:var(--paper)}
+.fb-place-in{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:start}
+.fb-place-in>img{width:116px;height:140px;object-fit:cover;object-position:center top;border-radius:14px}
+.fb-place-at{font-size:15px;line-height:1.3;color:var(--muted)}
+.fb-place h3{margin-top:2px;font-size:23px;line-height:1.1;letter-spacing:-.03em}
+.fb-place-line{margin-top:10px;font-size:16px;line-height:1.4;color:var(--body)}
+.fb-place-link{display:inline-block;margin-top:6px;padding:6px 0;font-size:16px;font-weight:500;color:var(--clay);text-decoration:underline;text-underline-offset:4px}
+.fb-place .fb-btn{margin-top:16px}
+.fb-faces{display:flex;gap:8px;margin-top:14px}
+.fb-faces button{width:48px;height:48px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--sand)}
+.fb-faces button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--clay)}
+.fb-faces img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.fb-place-video{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.fb-place-video a.fb-thumb{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.fb-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.3);transform-origin:50% 0}
+.fb-thumb .fb-play{width:48px;height:48px;top:12px;left:12px}
+.fb-thumb .fb-play:before{left:19px;top:15px;border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
+.fb-plot{position:relative;align-self:start}
+.fb-pin.is-on{z-index:3}
+.fb-country{position:relative}
+.fb-country svg{display:block;width:100%;height:auto;overflow:visible}
+.fb-pin{position:absolute;z-index:2;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;border-radius:50%;background:transparent}
+.fb-pin:before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--clay);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(43,24,14,.4);transition:transform .2s,background .2s}
+.fb-pin.is-on:before,.fb-pin:hover:before{transform:scale(1.7);background:var(--ink)}
+.fb-tag{position:absolute;z-index:2;white-space:nowrap;font-size:16px;line-height:1.2;font-weight:500;pointer-events:none}
+.fb-tag.is-on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fb-lens{position:absolute;left:41%;top:6%;width:47%;aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--clay),0 24px 50px rgba(110,64,20,.28)}
+.fb-lens-title{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:15px;line-height:1.35;color:var(--body)}
+.fb-lens-title b{display:block;font-size:clamp(18px,1.7vw,23px);letter-spacing:-.025em;font-weight:500;color:var(--ink)}
+.fb-km{position:absolute;left:38%;width:24.3%;bottom:9%;padding-top:4px;border:1.5px solid var(--muted);border-top:0;height:7px}
+.fb-km i{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-style:normal;font-size:14px;line-height:1;color:var(--muted)}
+
+.fb-kids-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;padding:clamp(56px,8vw,120px) calc(var(--px) - var(--g)) clamp(28px,4vw,52px)}
+.fb-arrow{width:56px;height:56px;border:0;border-radius:50%;background:var(--sand);font-size:20px;transition:background .2s}
+.fb-arrow:hover{background:var(--ochre)}
+.fb-kids{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--g)*-1) var(--g);padding:0 var(--g);scroll-padding:0 var(--g)}
+.fb-kids::-webkit-scrollbar{display:none}
+.fb-kid{flex:0 0 clamp(290px,30vw,440px);scroll-snap-align:start;display:flex;flex-direction:column;gap:24px;padding:clamp(20px,2.2vw,32px);border-radius:var(--r);background:var(--sand)}
+.fb-kid:nth-child(3n+2){background:var(--ochre)}
+.fb-kid:nth-child(3n){background:#E9B795}
+.fb-kid img{width:176px;height:210px;object-fit:cover;object-position:center top;border-radius:20px}
+.fb-kid h3{font-size:clamp(23px,2vw,29px);line-height:1.1;letter-spacing:-.035em}
+.fb-kid p{font-size:17px;color:#46362A}
+.fb-kid .fb-more{margin-top:auto;align-self:flex-start}
+
+.fb-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:var(--g);margin-bottom:var(--g)}
+.fb-video{position:relative;display:flex;align-items:flex-end;min-height:clamp(300px,34vw,520px);padding:clamp(18px,2vw,28px);border-radius:var(--r);overflow:hidden;color:#fff;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.fb-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.3);transform-origin:50% 0;transition:transform .5s}
+.fb-video:hover img{transform:scale(1.36)}
+.fb-video:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,24,14,.78),rgba(43,24,14,0) 55%)}
+.fb-video-name{position:relative;z-index:1}
+.fb-play{position:absolute;z-index:1;top:clamp(18px,2vw,28px);left:clamp(18px,2vw,28px);width:60px;height:60px;border-radius:50%;background:var(--paper)}
+.fb-play:before{content:"";position:absolute;left:24px;top:19px;border-left:17px solid var(--clay);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.fb-letters{display:flex;flex-direction:column;border-radius:var(--r);background:var(--sand);padding:clamp(20px,2.4vw,34px)}
+.fb-letters h3{font-size:clamp(23px,2vw,29px);letter-spacing:-.035em;margin-bottom:auto;padding-bottom:20px}
+.fb-letters a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-top:1px solid #D5C3A6;font-size:18px;font-weight:500}
+.fb-letters a:hover{color:var(--clay)}
+
+.fb-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.fb-next-pic{position:relative;height:clamp(260px,46vw,680px)}
+.fb-next-pic img{width:100%;height:100%;object-fit:cover}
+.fb-lead{margin-top:20px;font-size:clamp(20px,2vw,27px);line-height:1.2;letter-spacing:-.025em;font-weight:500;color:var(--clay)}
+
+.fb-hope{background:var(--clay);color:#fff}
+.fb-hope-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,22vw,320px);gap:clamp(24px,5vw,80px);align-items:center}
+.fb-eight{font-size:clamp(50px,9.2vw,150px);line-height:.9;letter-spacing:-.06em;font-weight:500}
+.fb-hope figure{text-align:center;font-size:16px;line-height:1.4}
+.fb-hope figure img{margin:0 auto 16px;filter:drop-shadow(0 24px 26px rgba(43,14,4,.45))}
+.fb-hope figure a{text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px}
+.fb-hope-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);margin-top:clamp(36px,5vw,72px)}
+.fb-hope-mid h2{font-size:clamp(28px,3.4vw,50px);line-height:1.02;letter-spacing:-.045em}
+.fb-hope .fb-copy{color:#fff}
+.fb-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:clamp(32px,4vw,56px)}
+.fb-tiers button{padding:clamp(20px,2.2vw,32px);border:0;border-radius:24px;background:var(--paper);color:var(--ink);text-align:left;transition:background .2s}
+.fb-tiers button:hover{background:var(--ochre)}
+.fb-tier-n{display:block;font-size:clamp(34px,4.2vw,64px);line-height:1;letter-spacing:-.055em;font-weight:500}
+.fb-tier-d{display:block;margin-top:12px;font-size:18px;line-height:1.3}
+
+.fb-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px)}
+.fb-mail{display:inline-block;margin-top:22px;padding:6px 0;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.03em;font-weight:500;color:var(--clay)}
+.fb-form{display:grid;gap:14px}
+.fb-form label{display:grid;gap:6px;font-size:16px;color:var(--body)}
+.fb-field{width:100%;min-height:54px;padding:14px 18px;border-radius:14px;border:1.5px solid #B8A693;background:#fff;color:var(--ink);font-size:17px}
+.fb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-bottom:0;padding:clamp(32px,4vw,56px) var(--px);background:var(--sand);font-size:16px;color:var(--body)}
+.fb-foot img{height:56px;width:auto;margin-bottom:18px}
+.fb-links{display:flex;flex-wrap:wrap;gap:4px 28px}
+.fb-links a{padding:10px 0}
+.fb-links a:hover{color:var(--clay)}
+
+@media (max-width:1250px){.fb-tag{font-size:14px}.fb-lens .fb-tag{font-size:13px;letter-spacing:-.02em}.fb-lens-title{font-size:14px}}
+@media (max-width:1000px){
+  .fb-menu{display:block}
+  .fb-nav{display:none}
+  .fb-nav.is-open{display:grid;position:absolute;left:0;right:0;top:calc(100% + 8px);gap:0;padding:12px 24px;border-radius:24px;background:var(--paper);box-shadow:0 16px 40px rgba(43,30,20,.22);font-size:20px;font-weight:500}
+  .fb-nav.is-open a{padding:13px 0}
+  .fb-card{display:none}
+  .fb-hero{min-height:clamp(560px,calc(100svh - 24px),860px)}
+  .fb-hero h1{font-size:min(9.6vw,8.4svh,76px)}
+  .fb-hero-text{display:flex;flex-direction:column;align-items:flex-start}
+  .fb-match{order:1;margin:16px 0 0;padding:0;border-radius:0;background:none;color:var(--ochre);font-size:16px}
+  .fb-hero-give{display:inline-flex}
+  .fb-hero-img{object-position:50% 10%}
+  .fb-stats{grid-template-columns:1fr 1fr}
+  .fb-stat{min-height:200px}
+  .fb-stat-a{grid-column:1/-1;min-height:260px}
+  .fb-stat-a .fb-n{font-size:clamp(76px,21.5vw,190px)}
+  .fb-stat .fb-n{white-space:nowrap}
+  .fb-stat-b .fb-n,.fb-stat-c .fb-n{font-size:clamp(50px,15vw,130px)}
+  .fb-intro,.fb-tale,.fb-where,.fb-next,.fb-hope-mid,.fb-contact{grid-template-columns:minmax(0,1fr)}
+  .fb-tale-pic{order:-1;min-height:clamp(320px,84vw,620px)}
+  .fb-hope-top{grid-template-columns:minmax(0,1fr)}
+  .fb-hope figure img{width:190px}
+  .fb-news{grid-template-columns:1fr 1fr}
+  .fb-letters{grid-column:1/-1}
+}
+@media (max-width:640px){
+  :root{--g:8px}
+  .fb-logo img{height:36px}
+  .fb-bar{padding-left:14px}
+  .fb-tag{font-size:14px}
+  .fb-lens{position:relative;left:auto;top:auto;width:100%;margin-top:28px}
+  .fb-leader{display:none}
+  .fb-tiers,.fb-news{grid-template-columns:minmax(0,1fr)}
+  .fb-video{min-height:240px}
+  .fb-dialog{width:100vw;margin:auto 0 0;border-radius:26px 26px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</helmet>
+<div class="fb-page" id="top">
+  <header class="fb-head">
+    <div class="fb-bar">
+      <a class="fb-logo" href="#top"><img src="./assets/filling-bowls-logo.webp" alt="Filling Bowls Around the World" /></a>
+      <nav class="{{ navClass }}" id="site-nav">
+        <a href="#story" onClick="{{ closeMenu }}">Our Story</a>
+        <a href="#centers" onClick="{{ closeMenu }}">Where We Work</a>
+        <a href="#children" onClick="{{ closeMenu }}">Children</a>
+        <a href="#news" onClick="{{ closeMenu }}">News &amp; Videos</a>
+        <a href="#contact" onClick="{{ closeMenu }}">Contact</a>
+      </nav>
+      <div class="fb-acts">
+        <button type="button" class="fb-menu" aria-controls="site-nav" aria-expanded="{{ menuExpanded }}" onClick="{{ toggleMenu }}">Menu</button>
+        <button type="button" class="fb-btn" onClick="{{ openGive }}">Donate</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="fb-block fb-hero">
+    <img class="fb-hero-img" src="./assets/v5/hero-girl.jpg" alt="A young girl in a purple headscarf at a feeding center in Niger" />
+    <div class="fb-shade"></div>
+    <div class="fb-hero-text">
+      <sc-if value="{{ campaignOn }}"><p class="fb-match">{{ campaignText }}</p></sc-if>
+      <h1>Sharing God&rsquo;s Love <em>&hellip;one bowl at a time</em></h1>
+      <p class="fb-mission">Our MISSION is helping children SURVIVE so families can THRIVE</p>
+      <button type="button" class="fb-btn fb-hero-give" onClick="{{ openGive }}">Give Today</button>
+    </div>
+    <div class="fb-card">{{ heroPanel }}</div>
+  </section>
+
+  <section class="fb-stats" id="metrics" aria-label="Our impact so far">
+    <div class="fb-stat fb-stat-a">
+      <svg class="fb-bowls" viewBox="0 0 980 390" preserveAspectRatio="xMidYMid slice" fill="#C1623A" aria-hidden="true"><path d="M14 30h44a22 22 0 0 1-44 0z"/><path d="M74 30h44a22 22 0 0 1-44 0z"/><path d="M134 30h44a22 22 0 0 1-44 0z"/><path d="M194 30h44a22 22 0 0 1-44 0z"/><path d="M254 30h44a22 22 0 0 1-44 0z"/><path d="M314 30h44a22 22 0 0 1-44 0z"/><path d="M374 30h44a22 22 0 0 1-44 0z"/><path d="M434 30h44a22 22 0 0 1-44 0z"/><path d="M494 30h44a22 22 0 0 1-44 0z"/><path d="M554 30h44a22 22 0 0 1-44 0z"/><path d="M614 30h44a22 22 0 0 1-44 0z"/><path d="M674 30h44a22 22 0 0 1-44 0z"/><path d="M734 30h44a22 22 0 0 1-44 0z"/><path d="M794 30h44a22 22 0 0 1-44 0z"/><path d="M854 30h44a22 22 0 0 1-44 0z"/><path d="M914 30h44a22 22 0 0 1-44 0z"/><path d="M974 30h44a22 22 0 0 1-44 0z"/><path d="M14 74h44a22 22 0 0 1-44 0z"/><path d="M74 74h44a22 22 0 0 1-44 0z"/><path d="M134 74h44a22 22 0 0 1-44 0z"/><path d="M194 74h44a22 22 0 0 1-44 0z"/><path d="M254 74h44a22 22 0 0 1-44 0z"/><path d="M314 74h44a22 22 0 0 1-44 0z"/><path d="M374 74h44a22 22 0 0 1-44 0z"/><path d="M434 74h44a22 22 0 0 1-44 0z"/><path d="M494 74h44a22 22 0 0 1-44 0z"/><path d="M554 74h44a22 22 0 0 1-44 0z"/><path d="M614 74h44a22 22 0 0 1-44 0z"/><path d="M674 74h44a22 22 0 0 1-44 0z"/><path d="M734 74h44a22 22 0 0 1-44 0z"/><path d="M794 74h44a22 22 0 0 1-44 0z"/><path d="M854 74h44a22 22 0 0 1-44 0z"/><path d="M914 74h44a22 22 0 0 1-44 0z"/><path d="M974 74h44a22 22 0 0 1-44 0z"/><path d="M14 118h44a22 22 0 0 1-44 0z"/><path d="M74 118h44a22 22 0 0 1-44 0z"/><path d="M134 118h44a22 22 0 0 1-44 0z"/><path d="M194 118h44a22 22 0 0 1-44 0z"/><path d="M254 118h44a22 22 0 0 1-44 0z"/><path d="M314 118h44a22 22 0 0 1-44 0z"/><path d="M374 118h44a22 22 0 0 1-44 0z"/><path d="M434 118h44a22 22 0 0 1-44 0z"/><path d="M494 118h44a22 22 0 0 1-44 0z"/><path d="M554 118h44a22 22 0 0 1-44 0z"/><path d="M614 118h44a22 22 0 0 1-44 0z"/><path d="M674 118h44a22 22 0 0 1-44 0z"/><path d="M734 118h44a22 22 0 0 1-44 0z"/><path d="M794 118h44a22 22 0 0 1-44 0z"/><path d="M854 118h44a22 22 0 0 1-44 0z"/><path d="M914 118h44a22 22 0 0 1-44 0z"/><path d="M974 118h44a22 22 0 0 1-44 0z"/><path d="M14 162h44a22 22 0 0 1-44 0z"/><path d="M74 162h44a22 22 0 0 1-44 0z"/><path d="M134 162h44a22 22 0 0 1-44 0z"/><path d="M194 162h44a22 22 0 0 1-44 0z"/><path d="M254 162h44a22 22 0 0 1-44 0z"/><path d="M314 162h44a22 22 0 0 1-44 0z"/><path d="M374 162h44a22 22 0 0 1-44 0z"/><path d="M434 162h44a22 22 0 0 1-44 0z"/><path d="M494 162h44a22 22 0 0 1-44 0z"/><path d="M554 162h44a22 22 0 0 1-44 0z"/><path d="M614 162h44a22 22 0 0 1-44 0z"/><path d="M674 162h44a22 22 0 0 1-44 0z"/><path d="M734 162h44a22 22 0 0 1-44 0z"/><path d="M794 162h44a22 22 0 0 1-44 0z"/><path d="M854 162h44a22 22 0 0 1-44 0z"/><path d="M914 162h44a22 22 0 0 1-44 0z"/><path d="M974 162h44a22 22 0 0 1-44 0z"/><path d="M14 206h44a22 22 0 0 1-44 0z"/><path d="M74 206h44a22 22 0 0 1-44 0z"/><path d="M134 206h44a22 22 0 0 1-44 0z"/><path d="M194 206h44a22 22 0 0 1-44 0z"/><path d="M254 206h44a22 22 0 0 1-44 0z"/><path d="M314 206h44a22 22 0 0 1-44 0z"/><path d="M374 206h44a22 22 0 0 1-44 0z"/><path d="M434 206h44a22 22 0 0 1-44 0z"/><path d="M494 206h44a22 22 0 0 1-44 0z"/><path d="M554 206h44a22 22 0 0 1-44 0z"/><path d="M614 206h44a22 22 0 0 1-44 0z"/><path d="M674 206h44a22 22 0 0 1-44 0z"/><path d="M734 206h44a22 22 0 0 1-44 0z"/><path d="M794 206h44a22 22 0 0 1-44 0z"/><path d="M854 206h44a22 22 0 0 1-44 0z"/><path d="M914 206h44a22 22 0 0 1-44 0z"/><path d="M974 206h44a22 22 0 0 1-44 0z"/><path d="M14 250h44a22 22 0 0 1-44 0z"/><path d="M74 250h44a22 22 0 0 1-44 0z"/><path d="M134 250h44a22 22 0 0 1-44 0z"/><path d="M194 250h44a22 22 0 0 1-44 0z"/><path d="M254 250h44a22 22 0 0 1-44 0z"/><path d="M314 250h44a22 22 0 0 1-44 0z"/><path d="M374 250h44a22 22 0 0 1-44 0z"/><path d="M434 250h44a22 22 0 0 1-44 0z"/><path d="M494 250h44a22 22 0 0 1-44 0z"/><path d="M554 250h44a22 22 0 0 1-44 0z"/><path d="M614 250h44a22 22 0 0 1-44 0z"/><path d="M674 250h44a22 22 0 0 1-44 0z"/><path d="M734 250h44a22 22 0 0 1-44 0z"/><path d="M794 250h44a22 22 0 0 1-44 0z"/><path d="M854 250h44a22 22 0 0 1-44 0z"/><path d="M914 250h44a22 22 0 0 1-44 0z"/><path d="M974 250h44a22 22 0 0 1-44 0z"/><path d="M14 294h44a22 22 0 0 1-44 0z"/><path d="M74 294h44a22 22 0 0 1-44 0z"/><path d="M134 294h44a22 22 0 0 1-44 0z"/><path d="M194 294h44a22 22 0 0 1-44 0z"/><path d="M254 294h44a22 22 0 0 1-44 0z"/><path d="M314 294h44a22 22 0 0 1-44 0z"/><path d="M374 294h44a22 22 0 0 1-44 0z"/><path d="M434 294h44a22 22 0 0 1-44 0z"/><path d="M494 294h44a22 22 0 0 1-44 0z"/><path d="M554 294h44a22 22 0 0 1-44 0z"/><path d="M614 294h44a22 22 0 0 1-44 0z"/><path d="M674 294h44a22 22 0 0 1-44 0z"/><path d="M734 294h44a22 22 0 0 1-44 0z"/><path d="M794 294h44a22 22 0 0 1-44 0z"/><path d="M854 294h44a22 22 0 0 1-44 0z"/><path d="M914 294h44a22 22 0 0 1-44 0z"/><path d="M974 294h44a22 22 0 0 1-44 0z"/><path d="M14 338h44a22 22 0 0 1-44 0z"/><path d="M74 338h44a22 22 0 0 1-44 0z"/><path d="M134 338h44a22 22 0 0 1-44 0z"/><path d="M194 338h44a22 22 0 0 1-44 0z"/><path d="M254 338h44a22 22 0 0 1-44 0z"/><path d="M314 338h44a22 22 0 0 1-44 0z"/><path d="M374 338h44a22 22 0 0 1-44 0z"/><path d="M434 338h44a22 22 0 0 1-44 0z"/><path d="M494 338h44a22 22 0 0 1-44 0z"/><path d="M554 338h44a22 22 0 0 1-44 0z"/><path d="M614 338h44a22 22 0 0 1-44 0z"/><path d="M674 338h44a22 22 0 0 1-44 0z"/><path d="M734 338h44a22 22 0 0 1-44 0z"/><path d="M794 338h44a22 22 0 0 1-44 0z"/><path d="M854 338h44a22 22 0 0 1-44 0z"/><path d="M914 338h44a22 22 0 0 1-44 0z"/><path d="M974 338h44a22 22 0 0 1-44 0z"/></svg>
+      <div class="fb-stat-label">Total Meals Served</div><div class="fb-n">{{ mMeals }}</div>
+    </div>
+    <div class="fb-stat fb-stat-b"><div class="fb-stat-label">Children Served Daily</div><div class="fb-n">{{ mChildren }}</div></div>
+    <div class="fb-stat fb-stat-c"><div class="fb-stat-label">Feeding Centers</div><div class="fb-n">{{ mCenters }}</div></div>
+  </section>
+
+  <section class="fb-quote">
+    <img src="./assets/v5/quote-children.jpg" alt="" />
+    <div class="fb-quote-shade"></div>
+    <p>&ldquo;A meal not only nourishes the body, it allows the soul and mind to thrive.&rdquo;</p>
+  </section>
+
+  <section id="story">
+    <div class="fb-pad fb-intro">
+      <h2 class="fb-h2">Our story began in Niger, January 2025</h2>
+      <div class="fb-copy">
+        <p>After years of prayer, discernment, and serving alongside various organizations, our trip to Niger in January 2025 became a defining moment. What we experienced there ignited a fire in our hearts, a deep and undeniable calling to help feed children in desperate need around the world.</p>
+        <p>When we returned home, the next steps became unmistakably clear. Filling Bowls Around the World was no longer just a passion, it was our life&rsquo;s mission. Since then, God has continued to guide and affirm this calling through stories, signs, and moments of deep clarity.</p>
+        <p>There are two stories that ignited our passion and our divine call to action. Our stories are about a feeding center and a bowl!</p>
+      </div>
+    </div>
+    <article class="fb-block fb-tale fb-tale-a" id="feeding-center">
+      <div class="fb-tale-pic"><img src="./assets/v5/story-bowls.jpg" alt="Rows of filled bowls ready to be served at a feeding center" style="object-position:center 15%" /></div>
+      <div class="fb-tale-text">
+        <h3>The Feeding Center</h3>
+        <p class="fb-pull">&ldquo;We saw the hand of God in every single bowl.&rdquo;</p>
+        <div class="fb-copy">
+          <p>On our first morning in Niger, we visited a feeding center run by WAYYO. Under a tin-roofed shelter, 158 hungry children waited patiently for what might be their only meal that day. We immediately began preparing bowls of food, using 75% of the available supply. Only 25% remained.</p>
+          <sc-if value="{{ centerOpen }}">
+            <p>Four of us stepped into the crowd to distribute meals, while four others ran bowls from the prep area. Midway through, the runners realized something alarming: over 100 additional children had arrived.</p>
+            <p>Desperation swept through the space. Some children began to pray, others shared their portion with friends, many begged not to be forgotten. The runners, with tears in their eyes, kept assembling bowls, knowing the food was running out. We felt helpless.</p>
+            <p>But then we witnessed a miracle. That small remaining portion of food somehow stretched. Bowl after bowl was handed out. And the final bowl, the very last one, went to the final child still waiting.</p>
+            <p>It was our personal &ldquo;fishes and loaves&rdquo; moment. God multiplied what we had and made it enough. We were overwhelmed by fear, mercy, hope, and awe. That day, we didn&rsquo;t just serve food. We saw the hand of God in every single bowl.</p>
+          </sc-if>
+        </div>
+        <button type="button" class="fb-more" aria-expanded="{{ centerExpanded }}" onClick="{{ toggleCenter }}">{{ centerLabel }}</button>
+      </div>
+    </article>
+    <article class="fb-block fb-tale fb-tale-b" id="bowl">
+      <div class="fb-tale-text">
+        <h3>The Bowl</h3>
+        <p class="fb-pull">&ldquo;Fill my children&rsquo;s bowls.&rdquo;</p>
+        <div class="fb-copy">
+          <p>While in Niger, we purchased a simple wooden bowl. At the time, it held no particular meaning beyond its beautiful craftsmanship and design. However, everything changed upon our return.</p>
+          <sc-if value="{{ bowlOpen }}">
+            <p>In the early morning hours of January 30th, around 4:30 a.m., Julie was awakened with a deep sense that God was calling her into a quiet moment of prayer. As she prepared for that time, she felt prompted to retrieve the bowl.</p>
+            <p>After carefully unwrapping it from layers of bubble wrap and placing it before her, the significance of this simple object began to unfold. In that sacred silence, she heard God&rsquo;s voice clearly: &ldquo;Fill my children&rsquo;s bowls.&rdquo;</p>
+            <p>It was in that moment the mission became unmistakably clear and the bowl, once just a souvenir, became a symbol of divine purpose.</p>
+            <p>We saw the stunning resemblance of the lighter grain of the wood compared to the top half of Africa with Niger in the middle of the center ring! At that point, we knew Niger was destined to be our starting point, with our impact rippling out from there. We are deeply grateful to partner with Effective Ministries in Niger, drawing on their years of experience as we learn, grow, and ultimately expand our efforts across the globe.</p>
+          </sc-if>
+        </div>
+        <button type="button" class="fb-more" aria-expanded="{{ bowlExpanded }}" onClick="{{ toggleBowl }}">{{ bowlLabel }}</button>
+      </div>
+      <div class="fb-tale-pic"><img src="./assets/v5/bowl-map.jpg" alt="Map of Africa with the rings of the bowl's wood grain drawn around Niger" /><img class="fb-bowl" src="./assets/v5/bowl.png" alt="The carved wooden bowl from Niger" /></div>
+    </article>
+  </section>
+
+  <section class="fb-block fb-pad fb-where" id="centers">
+    <div class="fb-where-head">
+      <h2 class="fb-h2">Where Are We Making a Difference?</h2>
+      <p class="fb-month"><b>{{ mMonthly }}</b>Total meals / month<br />&hellip;and growing because of your support!</p>
+    </div>
+    <div>
+      <div class="fb-places">
+        <sc-for list="{{ places }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button></sc-for>
+      </div>
+      <div class="fb-place" id="place-card" aria-live="polite">{{ placeCard }}</div>
+    </div>
+    <div class="fb-plot">
+      <div class="fb-country">
+      <svg viewBox="0 0 1000 850" aria-hidden="true">
+        <path d="M836.8 645.2L825.9 645.4L819.6 647.4L811.7 653.6L802.9 656L792.2 661.5L785.4 665.9L779 669.3L770.2 677.7L767.3 684.1L758.6 685.4L746.4 684.3L738.6 677.9L720.6 671.1L708.9 668.4L703.5 667.6L675.9 666.4L646.6 669.1L631.6 672.2L628.9 672.9L620.4 677L613.4 681.5L594.3 702.2L569.1 701.5L554.3 699.2L541.7 696L523.9 686.3L501.9 671.6L493.5 669.5L485.8 668.4L483.3 668.6L457.1 683.3L452.1 683L445.9 684.6L441.8 688.2L438.8 690.1L435.7 690.4L431.6 689.6L427.5 687.3L423.5 683.2L412.7 666.9L410.5 664L405.9 659.2L398.1 651.6L392.8 648.1L389.6 647.2L385.8 647.8L364.8 641.3L343.7 634.5L339.1 635.4L335.8 636.8L328.6 641.9L320 642.8L309.1 642.4L303.1 641.7L293.5 643.4L287.1 645.4L278.7 648.8L267.8 658.2L264.7 659.4L262.1 660.9L258.4 686.6L255.4 694.3L249.9 704.4L239.1 714.2L231.6 720L231.5 728L230.9 741L230.8 749.9L231.3 755.7L230 758.5L229.5 761L229.9 764.8L231.7 766.6L232.7 768.9L232 770.9L228.5 773.2L224.6 767.4L219.7 763.2L214.2 761.4L210.5 758.5L208.6 754.3L201.4 746.3L184.9 730.4L183.2 730L180.5 729.4L175.8 731.3L173 733.9L171 734.9L167.9 735.1L160.1 737.1L153.8 739.7L153.6 741.8L156.6 753.9L155.2 760.4L152.4 757.3L143.4 745.1L137.1 736.1L136 734.1L135.1 731L135.7 729.7L138.2 728.7L144 727.5L145 726.6L145.3 724.1L144.4 719.5L141.3 713.3L137.9 709.1L136.1 708.3L132.6 708.2L128.9 708.7L121.9 713.8L118.8 714.7L111.6 714.3L105.1 713.3L101.2 710.7L89.6 700.7L76.7 690L71.3 688.5L70 687.4L69.2 679.2L69.4 669.4L70.1 666.9L75.5 668.4L81.2 669.1L83 667.3L78.5 663.8L71.9 660.3L69.5 654.9L67.6 653.1L64.6 651.2L61.2 650.2L57.8 648.7L55.5 647.1L51.6 646.4L47.6 645.3L41.8 636.6L36.1 628.2L32.8 621.5L31.6 617.5L33.3 610.7L31.6 608L25.3 601.1L20 594.7L21.3 584.8L22.4 576.5L22.4 571.3L23.3 568.3L23.9 565L27.4 563.9L36.4 564L53.7 565.6L67.6 563.8L68.4 563.5L78.2 554.6L89 545.3L105.4 544.4L123 543.5L136.9 543L157.1 542.3L173.5 541.7L192.4 541L193 536.7L194.1 535.6L196 535.5L209.9 537.8L223 540L224 531.9L235.4 521.8L241.9 519.7L243.6 518L245.6 514.6L246.9 509.3L247.5 505.5L249.9 502.4L251.6 496.7L254 486.7L260.5 476.2L264.2 461.9L264.7 448.1L265.4 437.6L267.4 435.5L267.3 416.9L267.2 398.2L267.2 382.3L267.1 362.7L267.1 345.4L267 326.7L267 309.9L266.9 298.7L280.2 296.1L293.9 293.3L313.9 289.3L335.6 284.9L359.3 280.2L364.7 277.3L382.6 261.2L390.6 253.9L406.6 239.5L419 228.3L434.7 214.2L451.4 199.9L464.6 188.5L485.5 175.6L517 156.2L548.5 136.7L579.9 117.3L611.4 97.8L642.8 78.4L674.3 58.9L705.8 39.4L737.2 20L768.9 27.4L799 34.4L829.2 41.5L836.3 45.4L852.4 59.2L872.9 77L873.8 77.2L874.7 77.3L894.5 66.8L920.2 53.2L920.2 53.2L926.9 90.1L931.9 121.7L932.3 141.8L932.5 147.1L934.6 150.6L939.3 154.2L958.4 183.3L954.3 188.4L957.1 197.4L962.1 201.3L977.9 218.7L980 222.1L979.1 224.8L968 245.2L966.1 250.2L963.9 276.3L962.4 294.7L960.2 319.9L957.7 350.1L955.6 375.5L952.9 409.2L950.3 441.1L934.4 458.6L906.1 489.6L883.1 514.9L871.5 531.8L849 564.8L839 586.2L831.2 597.4L827.2 602.1L830.7 617.8L836.8 645.2Z" fill="#FFF6E4" />
+        <g stroke="#8F6A35" stroke-width="2.5" fill="none"><path d="M100 614L95 535" /><path d="M133 655L66 722" /><path d="M137 656L166 770" /><path d="M204 687L262 734" /></g>
+        <g class="fb-leader" stroke="#B0502A" stroke-width="3"><path d="M160 641L520 85" /><path d="M186 682L713 508" /></g>
+        <circle cx="176" cy="660" r="25" fill="#FCF9F4" stroke="#B0502A" stroke-width="3" />
+      </svg>
+      <sc-for list="{{ countryPins }}" as="p"><button type="button" class="{{ p.pinClass }}" style="left:{{ p.left }};top:{{ p.top }}" title="{{ p.name }}" aria-label="{{ p.name }}" onClick="{{ p.pick }}"></button></sc-for>
+      <sc-for list="{{ countryTags }}" as="t"><span class="{{ t.cls }}" style="left:{{ t.left }};top:{{ t.top }};transform:{{ t.shift }}">{{ t.name }}</span></sc-for>
+      </div>
+      <div class="fb-lens">
+        <div class="fb-lens-title"><b>Dantiandou Region</b>13 villages, 7 feeding centers</div>
+        <sc-for list="{{ regionPins }}" as="p">
+          <button type="button" class="{{ p.pinClass }}" style="left:{{ p.left }};top:{{ p.top }}" title="{{ p.name }}" aria-label="{{ p.name }}" onClick="{{ p.pick }}"></button>
+          <span class="{{ p.cls }}" style="left:{{ p.tagLeft }};top:{{ p.top }};transform:{{ p.shift }}">{{ p.name }}</span>
+        </sc-for>
+        <div class="fb-km"><i>10 km</i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="children">
+    <div class="fb-kids-top">
+      <h2 class="fb-h2">Who You Are Feeding</h2>
+      <div class="fb-acts">
+        <button type="button" class="fb-arrow" aria-label="Previous stories" onClick="{{ prev }}">&larr;</button>
+        <button type="button" class="fb-arrow" aria-label="Next stories" onClick="{{ next }}">&rarr;</button>
+      </div>
+    </div>
+    <div class="fb-kids" id="kids" tabindex="0" aria-label="Stories from the children">
+      <sc-for list="{{ stories }}" as="s">
+        <article class="fb-kid">{{ s.photo }}<h3>{{ s.name }}</h3><p>{{ s.quote }}</p><a class="fb-more" href="{{ s.href }}" target="_blank" rel="noopener">Read More</a></article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="fb-kids-top"><h2 class="fb-h2">News &amp; Videos</h2></div>
+    <div class="fb-news">
+      <a class="fb-video" href="https://www.fillingbowls.org/pagevideos" target="_blank" rel="noopener"><img src="./assets/v5/video-niamey.jpg" alt="" /><i class="fb-play"></i><span class="fb-video-name">Niamey<br />June 2026</span></a>
+      <a class="fb-video" href="https://www.fillingbowls.org/pagevideos" target="_blank" rel="noopener"><img src="./assets/v5/video-dantiandou.jpg" alt="" /><i class="fb-play"></i><span class="fb-video-name">Dantiandou<br />March 2026</span></a>
+      <div class="fb-letters">
+        <h3>Newsletters</h3>
+        <sc-for list="{{ newsletters }}" as="n"><a href="{{ n.href }}" target="_blank" rel="noopener">{{ n.name }}<i style="font-style:normal">&rarr;</i></a></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="fb-pad fb-next">
+      <div>
+        <h2 class="fb-h2">What&rsquo;s Next?</h2>
+        <p class="fb-lead">Partnering with Effective Ministries with INIST in Dantchandou, WAYYO and MGD</p>
+      </div>
+      <div class="fb-copy">
+        <p>In partnership with Effective Ministries and INIST, we are dedicated to driving transformation in the Dantchandou region. Effective Ministries is at the forefront of economic development, fostering a sustainable future for local families. This initiative is already yielding positive outcomes by equipping families with the tools, materials, and technical training necessary to produce soap, laundry detergent, and garden products. These goods empower them to generate income by selling to neighboring villages, thereby supporting their families.</p>
+        <p>Simultaneously, Filling Bowls Around the World (FBAW) is steadfastly committed to supporting feeding centers throughout the region, ensuring that every child has consistent access to nutritious meals. We recognize that access to food and economic opportunity are intrinsically linked and essential for long-term transformation.</p>
+        <p>We remain committed to supporting MGD and ensuring that their feeding centers stay operational and capable of serving the children who rely on them. WAYYO continues to flourish, providing meals five times a week to approximately 1,200 children daily.</p>
+        <p>We are incredibly grateful that the infrastructure at all centers is robust, safeguarding against external circumstances. This infrastructure ensures the continued nourishment of these amazing children.</p>
+      </div>
+    </div>
+    <div class="fb-block fb-next-pic"><img src="./assets/v5/next-boys.jpg" alt="Boys waiting for a meal at a feeding center" /></div>
+  </section>
+
+  <section class="fb-block fb-pad fb-hope" id="give">
+    <div class="fb-hope-top">
+      <p class="fb-eight">Only $8 can feed a child for a month</p>
+      <figure><img src="./assets/v5/bowl.png" alt="The carved wooden bowl from Niger" />The bowl that started it all.<br /><a href="#bowl">Read its story</a></figure>
+    </div>
+    <div class="fb-hope-mid">
+      <h2>Consider being a monthly HOPE partner</h2>
+      <div class="fb-copy">
+        <p>Thanks to generous private donors who help fund our operational expenses, 100% of your donation directly funds the feeding centers.</p>
+        <p>A one time gift is helpful and appreciated! Hunger is an ongoing issue, therefore, monthly giving allows us to consistently help these amazing people SURVIVE and THRIVE!</p>
+      </div>
+    </div>
+    <div class="fb-tiers">
+      <sc-for list="{{ tiers }}" as="t"><button type="button" onClick="{{ t.pick }}"><span class="fb-tier-n">{{ t.amount }}</span><span class="fb-tier-d">{{ t.detail }}</span></button></sc-for>
+    </div>
+  </section>
+
+  <section class="fb-pad fb-contact" id="contact">
+    <div>
+      <h2 class="fb-h2">Get in Touch</h2>
+      <a class="fb-mail" href="mailto:info@fillingbowls.org">info@fillingbowls.org</a>
+    </div>
+    <form class="fb-form" onSubmit="{{ sendMessage }}">
+      <label>Your name<input class="fb-field" type="text" name="name" autocomplete="name" required /></label>
+      <label>Email address<input class="fb-field" type="email" name="email" autocomplete="email" required /></label>
+      <label>How can we help?<textarea class="fb-field" rows="4" name="message" required></textarea></label>
+      <div><button type="submit" class="fb-btn">Send Message</button></div>
+    </form>
+  </section>
+
+  <footer class="fb-block fb-foot">
+    <div style="max-width:560px"><img src="./assets/filling-bowls-logo.webp" alt="Filling Bowls Around the World" />Filling Bowls Around the World, Inc. is a registered 501(c)(3) organization. Donations are tax-deductible to the full extent of the law.</div>
+    <div class="fb-links">
+      <a href="#story">Our Story</a><a href="#centers">Where We Work</a><a href="#news">News &amp; Videos</a>
+      <a href="https://donorbox.org/user_session/new" target="_blank" rel="noopener">Donor Login</a><a href="mailto:info@fillingbowls.org">info@fillingbowls.org</a>
+    </div>
+  </footer>
+
+  <dialog class="fb-dialog" id="give-dialog" aria-label="Donate" onClick="{{ backdropClose }}">
+    <button type="button" class="fb-close" aria-label="Close" onClick="{{ closeGive }}">&times;</button>
+    {{ dialogPanel }}
+  </dialog>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* ------------------------------------------------------------------
+   THINGS TO EDIT
+   SHEET_CSV: address of a Google Sheet published as CSV (File > Share >
+   Publish to web > CSV). Two columns, key and value; see
+   metrics-sheet-template.csv. While it is empty, or if the sheet cannot
+   be reached, the numbers in METRICS are shown.
+------------------------------------------------------------------- */
+const SHEET_CSV = "";
+const METRICS = {
+  feeding_centers: 13,
+  meals_served: 577247,
+  children_daily: 1502,
+  meals_per_month: 33044,
+  campaign_text: "Every dollar donated in December will be matched, up to $40,000!",
+  campaign_until: "2026-12-31"
+};
+const DONATE_URL = "https://www.fillingbowls.org/donate";
+const COST_PER_CHILD = 8;
+
+/* lon/lat come from the "Feeding center locations" map on fillingbowls.org.
+   tag: where the label sits on the Niger map (map units, 1000 x 850). */
+const COUNTRY = [
+  { name: "Niamey", lon: 2.02797, lat: 13.55665, tag: [60, 750, "c"] },
+  { name: "Tillaberie", lon: 1.48349, lat: 14.19771, tag: [10, 510, "l"] },
+  { name: "Dosso", lon: 3.19272, lat: 13.0438, tag: [272, 742, "l"] },
+  { name: "Kornaka", lon: 6.90663, lat: 14.09681, tag: [458, 620, "l"] },
+  { name: "Diffa", lon: 12.59287, lat: 13.3285, tag: [775, 620, "c"] },
+  { name: "Ma", lon: 2.08816, lat: 13.54196, tag: [168, 798, "c"] }
+];
+const REGION = [
+  { name: "Banizoumbou", lon: 2.660823, lat: 13.528936, side: "r" },
+  { name: "Bokossay", lon: 2.789405, lat: 13.426811, side: "r" },
+  { name: "Boundouarou", lon: 2.797157, lat: 13.565705, side: "l" },
+  { name: "Dantiandou", lon: 2.757758, lat: 13.41169, side: "l" },
+  { name: "Kalassi", lon: 2.580456, lat: 13.530169, side: "t" },
+  { name: "Tigo Z\u00E9no", lon: 2.77053, lat: 13.468779, side: "r" },
+  { name: "Y\u00E9rima Beri", lon: 2.690743, lat: 13.481868, side: "l" }
+];
+const HS = "https://243340047.hs-sites-na2.com/";
+const NEWSLETTERS = [
+  { name: "Q3 2026 Newsletter", href: HS + "q3-2026-filling-bowls-around-the-world-newsletter" },
+  { name: "Q2 2026 Newsletter", href: HS + "q2-2026-filling-bowls-around-the-world-newsletter" },
+  { name: "Q1 2026 Newsletter", href: HS + "q1-2026-newsletter-from-fbaw" },
+  { name: "Q4 2025 Newsletter", href: HS + "4th-quarter-newsletter-from-fbaw" },
+  { name: "Q3 2025 Newsletter", href: HS + "3rd-quarter-newsletter-from-fbaw" },
+  { name: "Q2 2025 Newsletter", href: HS + "1st-newsletter-from-fbaw" }
+];
+const SITE = "https://www.fillingbowls.org";
+const STORIES = [
+  {
+    "name": "Mariama, Age 10",
+    "quote": "“My name is Mariama Yaye, and I am 10 years old. My father and mother are both alive and Muslim; there are 7 siblings in my family, and I am the 4th. We live in the city of Tillaberie, and my parents are very poor. We barely...”",
+    "href": "/mariama-2025",
+    "img": "child-mariama.jpg"
+  },
+  {
+    "name": "Mohamed, Age 8",
+    "quote": "“My name is Mohamed Boudja, and I am 8 years old. I have been an orphan of both parents for years, and I live with my grandfather, who is 67 years old. My grandfather is very poor; he does not engage in any activities, so he cannot ...”",
+    "href": "/mohamed-2025",
+    "img": "child-mohamed.jpg"
+  },
+  {
+    "name": "Mrs. Hamsa",
+    "quote": "“This feeding program with the assistance of FBAW, is a blessing for our village. Though this program, many families can guarantee at least a meal a day for their children. In a certain period of the year, the situation...”",
+    "href": "/mrs-hamsa-2025",
+    "img": "child-hamsa.jpg"
+  },
+  {
+    "name": "Issoufou, Age 7",
+    "quote": "“My name is Issoufou Alhousseini, and I am 7 years old. My parents and I left our village Sakoira, a few kilometers from Tillabéri, to come here to Tillabéri due to conflicts with terrorists. We live in a tent made of sacks...”",
+    "href": "/issoufou-2025",
+    "img": "child-issoufou.jpg"
+  },
+  {
+    "name": "Nasser, Age 10",
+    "quote": "“My name is Nasser, I am 10 years old. My father abandoned my mother and me a few years ago. My mother is a housewife; she does not work, which made it very difficult for my mother and me to feed ourselves before. We were forced...”",
+    "href": "/nasser-2026",
+    "img": "child-nasser.jpg"
+  },
+  {
+    "name": "Boubacar Ousmane Gala, Age 13",
+    "quote": "“My name is Boubacar Ousmane Gala, and I am 13 years old. I am a talibé, which means my parents live in a village far from Dosso. My parents sent me here to Dosso to learn the Koran with a marabout. Life...”",
+    "href": "/boubacar-ousmane-gala",
+    "img": "child-boubacar.jpg"
+  },
+  {
+    "name": "Yousrah Oumarou, Age 13",
+    "quote": "“My name is Yousrah Oumarou and I am 13 years old. My father has two wives, and we are 10 children on my mother's side. My father is a dauquary, a very poorly paid job. It is not every day that he can get work. So, it is not...”",
+    "href": "/yousrah-oumarou",
+    "img": "child-yousrah.jpg"
+  },
+  {
+    "name": "Aboubacar Hamada, Age 10",
+    "quote": "“My name is Aboubacar Hamada, and I am 10 years old. I am in the first grade here in Tillabéri and I come from a very poor family. My father has three wives and 10 children. On my mother’s side, I am the first child...”",
+    "href": "/aboubacar-hamada",
+    "img": "child-aboubacar.jpg"
+  },
+  {
+    "name": "Ali Mhamadou, Age 11",
+    "quote": "“My name is Ali Mhamadou. I come from a village called Todon near Guecheme. My parents sent me here to Dosso to study the Koran. I discovered the feeding center in Dosso a year ago. Before I started coming to this center, ...”",
+    "href": "/ali-mhamadou",
+    "img": "child-ali.jpg"
+  },
+  {
+    "name": "Gande Aboubacar, Age 10",
+    "quote": "“My name is Gande Aboubacar and I am 10 years old. I come from the village of Argoungou, which is a few kilometers from Dosso. My parents sent me here to Dosso to study the Koran with a marabout, so I am a Talibé (a student of the Koran). The life...”",
+    "href": "/gande-aboubacar",
+    "img": "child-gande.jpg"
+  },
+  {
+    "name": "Abba, Age 12",
+    "quote": "“My name is Abba Harouna. I am 12 years old and I am an orphan. I lost both of my parents two years ago. I currently live with my grandmother, who is elderly, sick, and without any source of income. Before my parents passed away, we lived in ...”",
+    "href": "/abba-2026",
+    "img": "child-abba.jpg"
+  }
+];
+
+/* What opens when a place on the map is picked. story = photo file name of
+   someone in STORIES, line = one sentence from their testimonial.
+   A place that is not listed here shows its name and a Give Today button. */
+const PLACE_CONTENT = {
+  "Tillaberie": { people: [
+    { story: "child-mariama.jpg", line: "We live in the city of Tillaberie, and my parents are very poor." },
+    { story: "child-issoufou.jpg", line: "We live in a tent made of sacks..." },
+    { story: "child-aboubacar.jpg", line: "I am in the first grade here in Tillab\u00E9ri and I come from a very poor family." }
+  ] },
+  "Dosso": { people: [
+    { story: "child-boubacar.jpg", line: "My parents sent me here to Dosso to learn the Koran with a marabout." },
+    { story: "child-ali.jpg", line: "I discovered the feeding center in Dosso a year ago." },
+    { story: "child-gande.jpg", line: "I come from the village of Argoungou, which is a few kilometers from Dosso." }
+  ] },
+  "Niamey": { video: { title: "Niamey, June 2026", img: "video-niamey.jpg" } },
+  "Dantiandou": { video: { title: "Dantiandou, March 2026", img: "video-dantiandou.jpg" } }
+};
+const VIDEOS_URL = "https://www.fillingbowls.org/pagevideos";
+
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const pct = (n) => (n * 100).toFixed(2) + "%";
+const plural = (n) => (n === 1 ? "child" : "children");
+
+class Component extends DCLogic {
+  state = { amount: "250", monthly: true, menu: false, center: false, bowl: false, place: "Tillaberie", person: 0, progress: 1, metrics: METRICS };
+
+  componentDidMount() {
+    this._resize = () => {
+      if (window.innerWidth > 1000 && this.state.menu) this.setState({ menu: false });
+    };
+    this._resize();
+    window.addEventListener("resize", this._resize);
+    this.loadSheet();
+    this.startCounter();
+  }
+  componentWillUnmount() {
+    window.removeEventListener("resize", this._resize);
+    if (this._io) this._io.disconnect();
+    cancelAnimationFrame(this._raf);
+  }
+  async loadSheet() {
+    if (!SHEET_CSV) return;
+    try {
+      const res = await fetch(SHEET_CSV, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const next = Object.assign({}, METRICS);
+      (await res.text()).split(/\r?\n/).forEach((line) => {
+        const m = /^"?([a-z_]+)"?\s*,(.*)$/.exec(line.trim());
+        if (!m || !(m[1] in METRICS)) return;
+        const raw = m[2].trim().replace(/^"|"$/g, "").replace(/""/g, '"');
+        if (typeof METRICS[m[1]] === "number") {
+          const n = Number(raw.replace(/[^\d.]/g, ""));
+          if (raw && n >= 0) next[m[1]] = n;
+        } else next[m[1]] = raw;
+      });
+      this.setState({ metrics: next });
+    } catch (e) {
+      console.warn("Metrics sheet not loaded, showing the built-in numbers:", e);
+    }
+  }
+  startCounter() {
+    const el = document.getElementById("metrics");
+    if (!el || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    this.setState({ progress: 0 });
+    this._io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      this._io.disconnect();
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, Math.max(0, (t - t0) / 1400));
+        this.setState({ progress: 1 - Math.pow(1 - k, 3) });
+        if (k < 1) this._raf = requestAnimationFrame(step);
+      };
+      this._raf = requestAnimationFrame(step);
+    }, { threshold: 0.15 });
+    this._io.observe(el);
+  }
+  openGive(patch) {
+    this.setState(Object.assign({ menu: false }, patch || {}));
+    const d = document.getElementById("give-dialog");
+    if (d && !d.open) d.showModal();
+  }
+  closeGive() {
+    const d = document.getElementById("give-dialog");
+    if (d) d.close();
+  }
+  showPlace(name, fromMap) {
+    this.setState({ place: name, person: 0 });
+    if (!fromMap) return;
+    // On phones the card sits above the map, so bring it into view.
+    const card = document.getElementById("place-card");
+    const r = card.getBoundingClientRect();
+    if (r.top < 84 || r.bottom > window.innerHeight) card.scrollIntoView({ block: "center" });
+  }
+  placeCard() {
+    const h = React.createElement;
+    const { place, person } = this.state;
+    const c = PLACE_CONTENT[place] || {};
+    const link = { target: "_blank", rel: "noopener" };
+    if (c.people) {
+      const people = c.people.map((x) => Object.assign({ line: x.line }, STORIES.find((s) => s.img === x.story)));
+      const who = people[person] || people[0];
+      return h("div", { className: "fb-place-in" },
+        h("img", { src: "./assets/v5/" + who.img, alt: "" }),
+        h("div", null,
+          h("p", { className: "fb-place-at" }, place),
+          h("h3", null, who.name),
+          h("p", { className: "fb-place-line" }, "\u201C" + who.line + "\u201D"),
+          h("a", Object.assign({ className: "fb-place-link", href: SITE + who.href }, link), "Read More"),
+          h("div", { className: "fb-faces" }, people.map((x, i) =>
+            h("button", { key: x.img, type: "button", "aria-pressed": x === who, "aria-label": x.name, title: x.name, onClick: () => this.setState({ person: i }) },
+              h("img", { src: "./assets/v5/" + x.img, alt: "" }))))));
+    }
+    if (c.video) {
+      return h("div", { className: "fb-place-video" },
+        h("a", Object.assign({ className: "fb-thumb", href: VIDEOS_URL, "aria-label": "Watch " + c.video.title }, link),
+          h("img", { src: "./assets/v5/" + c.video.img, alt: "" }), h("i", { className: "fb-play" })),
+        h("div", null,
+          h("p", { className: "fb-place-at" }, "Video"),
+          h("h3", null, c.video.title),
+          h("a", Object.assign({ className: "fb-place-link", href: VIDEOS_URL }, link), "Watch")));
+    }
+    return h("div", null,
+      h("h3", null, place),
+      h("p", { className: "fb-place-line" }, "Only $8 can feed a child for a month."),
+      h("button", { type: "button", className: "fb-btn", onClick: () => this.openGive() }, "Give Today"));
+  }
+  donatePanel(id) {
+    const h = React.createElement;
+    const { amount, monthly } = this.state;
+    const value = Number(amount) || 0;
+    const kids = Math.floor(value / COST_PER_CHILD);
+    const setAmount = (v) => this.setState({ amount: String(v).replace(/\D/g, "").replace(/^0+/, "").slice(0, 6) });
+    const mode = (on, label) => h("button", { type: "button", "aria-pressed": monthly === on, onClick: () => this.setState({ monthly: on }) }, label);
+    return h("div", { className: "fb-give" },
+      h("h2", null, "Donate to Help Children in Crisis"),
+      h("div", { className: "fb-toggle" }, mode(true, "Monthly"), mode(false, "One-Time")),
+      h("div", { className: "fb-amts" }, [100, 250, 500].map((v) =>
+        h("button", { key: v, type: "button", "aria-pressed": value === v, onClick: () => setAmount(v) }, "$" + v))),
+      h("label", { className: "fb-amt-label", htmlFor: id + "-amount" }, "Or enter any amount"),
+      h("div", { className: "fb-amt" },
+        h("i", { "aria-hidden": true }, "$"),
+        h("input", { id: id + "-amount", type: "text", inputMode: "numeric", autoComplete: "off", value: amount, placeholder: "0", onChange: (e) => setAmount(e.target.value) }),
+        h("small", null, monthly ? "per month" : "one time")),
+      h("input", { className: "fb-range", style: { "--fill": Math.min(100, Math.max(0, (value - 8) / 7.92)) + "%" }, type: "range", min: 8, max: 800, step: 1, value: Math.min(800, Math.max(8, value)), "aria-label": "Donation amount in dollars", onChange: (e) => setAmount(e.target.value) }),
+      h("div", { className: "fb-impact", "aria-live": "polite" },
+        kids > 0
+          ? [h("b", { key: "n" }, fmt(kids)), h("span", { key: "t" }, plural(kids) + (monthly ? " nourished every month" : " nourished for a month"))]
+          : h("span", null, "$8 nourishes one child for a month")),
+      value > 0
+        ? h("a", { className: "fb-btn", href: DONATE_URL, target: "_blank", rel: "noopener" }, "Give $" + fmt(value) + (monthly ? " Monthly" : " Once"))
+        : h("span", { className: "fb-btn", "aria-disabled": true }, "Enter an amount"),
+      h("p", { className: "fb-fine" }, "100% of your donation directly funds the feeding centers."));
+  }
+  renderVals() {
+    const s = this.state, m = s.metrics;
+    const count = (n) => fmt(n * s.progress);
+    const slide = (dir) => () => {
+      const row = document.getElementById("kids");
+      row.scrollBy({ left: dir * (row.firstElementChild.offsetWidth + 12), behavior: "smooth" });
+    };
+    const pick = (name, fromMap) => () => this.showPlace(name, fromMap);
+    const pin = (name) => "fb-pin" + (s.place === name ? " is-on" : "");
+    const tag = (name) => "fb-tag" + (s.place === name ? " is-on" : "");
+    const until = m.campaign_until ? new Date(m.campaign_until + "T23:59:59") : null;
+    const shift = { l: "translate(0,-50%)", c: "translate(-50%,-50%)" };
+    return {
+      campaignOn: !!m.campaign_text && !!until && new Date() <= until,
+      campaignText: m.campaign_text,
+      navClass: "fb-nav" + (s.menu ? " is-open" : ""),
+      menuExpanded: s.menu ? "true" : "false",
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      openGive: () => this.openGive(),
+      closeGive: () => this.closeGive(),
+      backdropClose: (e) => { if (e.target.id === "give-dialog") this.closeGive(); },
+      placeCard: this.placeCard(),
+      heroPanel: this.donatePanel("hero"),
+      dialogPanel: this.donatePanel("dialog"),
+      mCenters: count(m.feeding_centers),
+      mMeals: count(m.meals_served),
+      mChildren: count(m.children_daily),
+      mMonthly: fmt(m.meals_per_month),
+      centerOpen: s.center, centerExpanded: s.center ? "true" : "false",
+      centerLabel: s.center ? "Show less" : "Read how the food stretched",
+      toggleCenter: () => this.setState({ center: !s.center }),
+      bowlOpen: s.bowl, bowlExpanded: s.bowl ? "true" : "false",
+      bowlLabel: s.bowl ? "Show less" : "Read what the bowl revealed",
+      toggleBowl: () => this.setState({ bowl: !s.bowl }),
+      countryPins: COUNTRY.map((c) => ({
+        name: c.name, pick: pick(c.name, true), pinClass: pin(c.name),
+        left: pct((20 + (c.lon - 0.163867) * 60.762) / 1000),
+        top: pct((20 + (23.517871 - c.lat) * 63.711) / 850)
+      })),
+      countryTags: COUNTRY.map((c) => ({ name: c.name, cls: tag(c.name), left: pct(c.tag[0] / 1000), top: pct(c.tag[1] / 850), shift: shift[c.tag[2]] })),
+      regionPins: REGION.map((c) => {
+        const x = (c.lon - 2.532) / 0.38;
+        return {
+          name: c.name, pick: pick(c.name, true), pinClass: pin(c.name), cls: tag(c.name),
+          left: pct(x), top: pct((13.675 - c.lat) / 0.3695),
+          tagLeft: c.side === "t" ? pct(x) : "calc(" + pct(x) + (c.side === "r" ? " + 14px)" : " - 14px)"),
+          shift: c.side === "t" ? "translate(-35%,-160%)" : c.side === "r" ? "translate(0,-50%)" : "translate(-100%,-50%)"
+        };
+      }),
+      places: COUNTRY.concat(REGION).map((c) => ({ name: c.name, on: s.place === c.name ? "true" : "false", pick: pick(c.name) })),
+      newsletters: NEWSLETTERS,
+      tiers: [100, 250, 500].map((v) => ({
+        amount: "$" + v + "/month",
+        detail: "nourishes " + Math.floor(v / COST_PER_CHILD) + " children",
+        pick: () => this.openGive({ amount: String(v), monthly: true })
+      })),
+      stories: STORIES.map((x) => Object.assign({}, x, {
+        href: SITE + x.href,
+        photo: React.createElement("img", { src: "./assets/v5/" + x.img, alt: "", loading: "lazy" })
+      })),
+      prev: slide(-1),
+      next: slide(1),
+      sendMessage: (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        window.location.href = "mailto:info@fillingbowls.org?subject=" + encodeURIComponent("Message from " + f.get("name")) +
+          "&body=" + encodeURIComponent(f.get("message") + "\n\n" + f.get("name") + "\n" + f.get("email"));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

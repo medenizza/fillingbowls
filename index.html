@@ -24,15 +24,34 @@
   .swatch{display:flex;gap:6px;margin-top:auto;padding-top:6px}
   .swatch span{width:22px;height:22px;border-radius:999px;border:1px solid rgba(0,0,0,.08)}
   .open{font-size:15px;font-weight:500;color:#A8501F}
+  .new{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:clamp(32px,5vw,56px);border-radius:20px;overflow:hidden;background:#B0502A;color:#fff}
+  .new img{display:block;width:100%;height:100%;min-height:260px;max-height:420px;object-fit:cover;object-position:50% 14%}
+  .new-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:clamp(24px,4vw,48px)}
+  .new .name{font-size:clamp(30px,4.6vw,46px);line-height:1.02;letter-spacing:-.045em}
+  .new .desc{color:#fff;font-size:17px}
+  .new .open{padding:13px 24px;border-radius:999px;background:#fff;color:#8F3D1D;font-size:16px;transition:background .2s ease-out}
+  .new:hover .open{background:#EBC88F}
+  h2{margin:clamp(40px,6vw,64px) 0 0;font-size:clamp(22px,3.2vw,30px);line-height:1.1;letter-spacing:-.03em;font-weight:500}
+  h2 + .grid{margin-top:20px}
   footer{margin-top:clamp(40px,6vw,64px);padding-top:24px;border-top:1px solid #E0D6C4;font-size:14px;line-height:1.6;color:#6B6252}
 </style>
 </head>
 <body>
 <div class="wrap">
   <img class="logo" src="./assets/filling-bowls-logo.webp" alt="Filling Bowls Around the World" />
-  <h1>Four Website Concepts</h1>
-  <p class="lede">Each link opens a full one-page site with the same content and a working donation panel. Open them on a phone as well as a desktop.</p>
+  <h1>Your New Website</h1>
+  <p class="lede">We combined your feedback on the four concepts into one new version. Please open it on a phone as well as a desktop.</p>
 
+  <a class="new" href="./Filling%20Bowls%205%20Combined.dc.html">
+    <img src="./assets/v5/hero-girl.jpg" alt="" />
+    <span class="new-text">
+      <span class="name">New combined version</span>
+      <span class="desc">Earth tones, a large main photo, a compact donation panel with an open amount, your metric counter, the map, both stories, newsletters and videos.</span>
+      <span class="open">Open the new version &rarr;</span>
+    </span>
+  </a>
+
+  <h2>The first four concepts</h2>
   <div class="grid">
     <a class="card" href="./Filling%20Bowls%201%20Frontline.dc.html">
       <span class="num">01</span>
